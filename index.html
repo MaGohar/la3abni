@@ -563,6 +563,9 @@ function applyTeams(){for(let i=POOL.length-1;i>=0;i--)if(POOL[i].mine)POOL.spli
   (S.myt||[]).forEach(t=>{POOL.push({n:t.n,s:t.s,l:t.l,mine:true});LG[t.n]=t.l});
   POOL.forEach(t=>{const o=(S.tov||{})[t.n];t.s=o&&o.s?o.s:(t.mine?t.s:BASE[t.n]);t.off=!!(o&&o.off)})}
 const LIVE=()=>POOL.filter(t=>!t.off);
+// fairness for team strength: how many stars a side is "owed" vs the league average of teams each player has been given
+function owedStars(pairs){const tot={},n={};let all=0,cnt=0;S.hist.forEach(m=>{if(spOf(m)!=='fifa')return;m.sides.forEach(sd=>{if(!sd.t||sd.t.s==null)return;sd.ps.forEach(p=>{tot[p]=(tot[p]||0)+ +sd.t.s;n[p]=(n[p]||0)+1;all+= +sd.t.s;cnt++})})});
+  const avg=cnt?all/cnt:3;return pairs.map(ps=>ps.reduce((a,p)=>a+(avg-(n[p]?tot[p]/n[p]:avg)),0)/ps.length)}
 const pickTeam=ex=>{const L2=LIVE();let t;do{t=rnd(L2)}while(ex&&t.n===ex&&L2.length>1);return{n:t.n,s:t.s,l:t.l}};
 
 function stats(list=S.hist){
@@ -605,9 +608,9 @@ function draw(){
   const four=order.slice(0,N);
   const last=S.hist.at(-1),lastPairs=last?last.sides.map(s=>s.ps.slice().sort().join()):[];
   // fair pairs: of the 3 ways to split 4 players, use the one whose partners have teamed up least (all-time), then faced each other least
-  const key=(x,y)=>[x,y].sort().join('|'),tm={},vs={};
-  S.hist.forEach(m=>{m.sides.forEach(sd=>{if(sd.ps.length===2)tm[key(...sd.ps)]=(tm[key(...sd.ps)]||0)+1});
-    m.sides[0].ps.forEach(x=>m.sides[1].ps.forEach(y=>{vs[key(x,y)]=(vs[key(x,y)]||0)+1}))});
+  const key=(x,y)=>[x,y].sort().join('|'),tm={},vs={},tmT={},vsT={},sp0=CG();
+  S.hist.forEach(m=>{if(spOf(m)!==sp0)return;const tn=m.ses===S.ses;m.sides.forEach(sd=>{if(sd.ps.length===2){const k=key(...sd.ps);tm[k]=(tm[k]||0)+1;if(tn)tmT[k]=(tmT[k]||0)+1}});
+    m.sides[0].ps.forEach(x=>m.sides[1].ps.forEach(y=>{const k=key(x,y);vs[k]=(vs[k]||0)+1;if(tn)vsT[k]=(vsT[k]||0)+1}))});
   let pairs;
   if(N===2)pairs=[[four[0]],[four[1]]];
   else if(N===3){// solo rotates fairly: fewest solo games tonight, then whoever was alone longest ago — never the same person twice in a row if avoidable
@@ -616,10 +619,11 @@ function draw(){
     const sp=shuf(four).sort((a,b)=>((a===prev)-(b===prev))||((soloT[a]||0)-(soloT[b]||0))||((lastSolo[a]??-1)-(lastSolo[b]??-1)));pairs=shuf([shuf(sp.slice(1)),[sp[0]]])}
   else{
   const [p,q,r,u]=four,splits=shuf([[[p,q],[r,u]],[[p,r],[q,u]],[[p,u],[q,r]]]);
-  const cost=sp=>(tm[key(...sp[0])]||0)+(tm[key(...sp[1])]||0)+(sp.some(x=>lastPairs.includes(x.slice().sort().join())) ?5:0)+0.1*sp[0].reduce((a,x)=>a+sp[1].reduce((b,y)=>b+(vs[key(x,y)]||0),0),0);
+  // partners tonight weigh most (forced, like the solo rotation), then never repeat last match's pairs, then all-time balance
+  const cost=sp=>1000*(sp.some(x=>lastPairs.includes(x.slice().sort().join()))?1:0)+100*((tmT[key(...sp[0])]||0)+(tmT[key(...sp[1])]||0))+((tm[key(...sp[0])]||0)+(tm[key(...sp[1])]||0))+0.5*sp[0].reduce((a,x)=>a+sp[1].reduce((b,y)=>b+(vsT[key(x,y)]||0),0),0);
   pairs=splits.reduce((best,sp)=>cost(sp)<cost(best)?sp:best).map(x=>shuf(x));}
   if(PADEL()){S.cur={sp:'padel',sides:[{ps:pairs[0],t:PT(),k:1},{ps:pairs[1],t:PT(),k:1}],out:order.slice(N),fr:!!S.friendly,pd:{log:[]}};S.pick=[];save();render();sayMatch();return}
-  const a=pickTeam(),b=pickTeam(a.n);
+  let a=pickTeam(),b=pickTeam(a.n);{const ow=owedStars(pairs);if((ow[0]>ow[1]&&a.s<b.s)||(ow[1]>ow[0]&&b.s<a.s))[a,b]=[b,a]}
   S.cur={sides:[{ps:pairs[0],t:a,k:MULT[a.s]},{ps:pairs[1],t:b,k:MULT[b.s]}],out:order.slice(N),fr:!!S.friendly};S.pick=[];save();render();reveal(S.cur.sides.map(sd=>({sd})));sayMatch();
 }
 const LGN=L.map(([lg,c])=>lg+' - '+c);
@@ -899,7 +903,10 @@ function eScore(r){const sum=r.c.reduce((a,b)=>a+b,0),ov=sum-13,won=r.c.map((c,i
 function eTot(c){const t=[0,0,0,0];(c.es.rounds||[]).forEach(r=>r.p.forEach((v,i)=>t[i]+=v));return t}
 function estStart(){const pk=S.estPick.filter(p=>ON().includes(p));let four=pk.length===4?pk.slice():null;
   if(!four){const on=ON();if(on.length<4){flash('Need 4 players on tonight for Estimation');return}four=on.slice().sort(()=>Math.random()-.5).slice(0,4)}
-  const seats=four.sort(()=>Math.random()-.5);
+  const key=(x,y)=>[x,y].sort().join('|'),tmT={};S.hist.forEach(m=>{if(m.sp!=='est'||m.ses!==S.ses)return;m.sides.forEach(sd=>{if(sd.ps.length===2){const k=key(...sd.ps);tmT[k]=(tmT[k]||0)+1}})});
+  const [p0,q0,r0,u0]=four.sort(()=>Math.random()-.5),splits=[[[p0,q0],[r0,u0]],[[p0,r0],[q0,u0]],[[p0,u0],[q0,r0]]].sort(()=>Math.random()-.5);
+  const best=splits.reduce((b,sp)=>((tmT[key(...sp[0])]||0)+(tmT[key(...sp[1])]||0))<((tmT[key(...b[0])]||0)+(tmT[key(...b[1])]||0))?sp:b);
+  const seats=[best[0][0],best[1][0],best[0][1],best[1][1]];
   S.cur={sp:'est',seats,sides:[{ps:[seats[0],seats[2]],t:{n:'Team 1',s:3,l:''},k:1},{ps:[seats[1],seats[3]],t:{n:'Team 2',s:3,l:''},k:1}],out:ON().filter(p=>!seats.includes(p)),fr:!!S.friendly,es:{len:S.estLen||'full',rounds:[],r:eNewR()}};
   save();render();say(`Estimation! ${seats[0]} and ${seats[2]} against ${seats[1]} and ${seats[3]}. Shuffle up!`)}
 function estStage(){const c=S.cur;
