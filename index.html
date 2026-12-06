@@ -494,7 +494,7 @@ function liveSet(v){if(!S.lives)S.lives={};const k='hd_live_'+(CUR||'');let id=L
 function gameDay(t){const d=new Date(t-6*3600e3);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function nightFor(t){const day=gameDay(t);let x=S.sessions.find(z=>z.id===S.ses&&z.date===day)||S.sessions.find(z=>z.date===day);if(!x){x={id:'n'+Date.now().toString(36),name:'Night',date:day};S.sessions.push(x);sortNights();flash('🌙 New night started: '+x.name)}if(S.ses!==x.id&&gameDay(Date.now())===day)S.ses=x.id;return x.id}
 function sortNights(){S.sessions.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);S.sessions.forEach((x,i)=>{if(!x.name||/^Night( \d+)?$/.test(x.name))x.name='Night '+(i+1)})}
-function pushM(m){m.at=Date.now();m.ses=nightFor(m.at);S.hist.push(m);return S.hist.length}
+function pushM(m){S.rej=null;m.at=Date.now();m.ses=nightFor(m.at);S.hist.push(m);return S.hist.length}
 const fix=()=>{bindS();if(S.sessions&&S.sessions.length)sortNights();if(!FEAT_EST&&S.cg==='est')S.cg='fifa';document.querySelectorAll('.fest').forEach(x=>x.hidden=!FEAT_EST);document.querySelectorAll('.fmaf').forEach(x=>x.hidden=!FEAT_MAF);if(!FEAT_MAF&&S.cg==='mafia')S.cg='fifa';if(CG()==='padel'&&S.fmt==='2v1')S.fmt='2v2';if(!S.estPick)S.estPick=[];if(!S.players)S.players=PL0.map(n=>({n,on:true}));if(!S.mode)S.mode='random';
   if(!S.sessions){S.sessions=[{id:'n1',name:'Night 1',date:S.hist.length&&S.hist[0].ses==='n1'?'2026-12-03':today()}];S.ses='n1';S.hist.forEach(m=>{if(!m.ses)m.ses='n1'})}
   if(!S.ses)S.ses=S.sessions.at(-1).id;0};
@@ -599,7 +599,10 @@ function step(){clearTimeout(RT);const st=[...document.querySelectorAll('#pks i'
   RQ.shift();nextCard()}
 function done(){return RS>=document.querySelectorAll('#pks i').length+3}
 function skipAll(){clearTimeout(RT);RQ=[];document.getElementById('pk').hidden=true}
-function draw(){
+function rejectCur(){const c=S.cur;if(!c||c.sp&&c.sp!=='padel')return;const R=S.rej||(S.rej={splits:[],solos:[],clubs:[],stars:[]});
+  R.splits.push(c.sides.map(sd=>sd.ps.slice().sort().join()).sort().join('|'));const so=c.sides.find(sd=>sd.ps.length===1&&c.sides.some(x=>x.ps.length===2));if(so)R.solos.push(so.ps[0]);
+  c.sides.forEach(sd=>{if(sd.t&&sd.t.n&&c.sp!=='padel'){R.clubs.push(sd.t.n);R.stars.push(+sd.t.s)}})}
+function draw(){if(S.cur)rejectCur();const R=S.rej||{splits:[],solos:[],clubs:[],stars:[]};
   const st=stats(S.hist.filter(m=>m.ses===S.ses)),pc={};st.forEach(r=>pc[r.p]=r.P);
   // fewest games play first, random tie-break; avoid repeating last pairs when possible
   const N=need();const act=ON();if(act.length<N){flash(`Need at least ${N} players marked as playing for ${S.fmt||'2v2'}.`);return}
@@ -616,14 +619,16 @@ function draw(){
   else if(N===3){// solo rotates fairly: fewest solo games tonight, then whoever was alone longest ago — never the same person twice in a row if avoidable
     const soloT={},lastSolo={};S.hist.forEach((m,i)=>m.sides.forEach(sd=>{if(sd.ps.length===1&&(m.sides[0].ps.length+m.sides[1].ps.length)===3){const p=sd.ps[0];lastSolo[p]=i;if(m.ses===S.ses)soloT[p]=(soloT[p]||0)+1}}));
     const prev=(()=>{for(let i=S.hist.length-1;i>=0;i--){const m=S.hist[i];if(spOf(m)!=='fifa')continue;const sd=m.sides.find(x=>x.ps.length===1);return sd&&(m.sides[0].ps.length+m.sides[1].ps.length)===3?sd.ps[0]:''}return ''})();
-    const sp=shuf(four).sort((a,b)=>((a===prev)-(b===prev))||((soloT[a]||0)-(soloT[b]||0))||((lastSolo[a]??-1)-(lastSolo[b]??-1)));pairs=shuf([shuf(sp.slice(1)),[sp[0]]])}
+    const sp=shuf(four).sort((a,b)=>((R.solos.includes(a))-(R.solos.includes(b)))||((a===prev)-(b===prev))||((soloT[a]||0)-(soloT[b]||0))||((lastSolo[a]??-1)-(lastSolo[b]??-1)));pairs=shuf([shuf(sp.slice(1)),[sp[0]]])}
   else{
   const [p,q,r,u]=four,splits=shuf([[[p,q],[r,u]],[[p,r],[q,u]],[[p,u],[q,r]]]);
   // partners tonight weigh most (forced, like the solo rotation), then never repeat last match's pairs, then all-time balance
-  const cost=sp=>1000*(sp.some(x=>lastPairs.includes(x.slice().sort().join()))?1:0)+100*((tmT[key(...sp[0])]||0)+(tmT[key(...sp[1])]||0))+((tm[key(...sp[0])]||0)+(tm[key(...sp[1])]||0))+0.5*sp[0].reduce((a,x)=>a+sp[1].reduce((b,y)=>b+(vsT[key(x,y)]||0),0),0);
+  const cost=sp=>(R.splits.includes(sp.map(x=>x.slice().sort().join()).sort().join('|'))?50000:0)+1000*(sp.some(x=>lastPairs.includes(x.slice().sort().join()))?1:0)+100*((tmT[key(...sp[0])]||0)+(tmT[key(...sp[1])]||0))+((tm[key(...sp[0])]||0)+(tm[key(...sp[1])]||0))+0.5*sp[0].reduce((a,x)=>a+sp[1].reduce((b,y)=>b+(vsT[key(x,y)]||0),0),0);
   pairs=splits.reduce((best,sp)=>cost(sp)<cost(best)?sp:best).map(x=>shuf(x));}
   if(PADEL()){S.cur={sp:'padel',sides:[{ps:pairs[0],t:PT(),k:1},{ps:pairs[1],t:PT(),k:1}],out:order.slice(N),fr:!!S.friendly,pd:{log:[]}};S.pick=[];save();render();sayMatch();return}
-  let a=pickTeam(),b=pickTeam(a.n);{const ow=owedStars(pairs);if((ow[0]>ow[1]&&a.s<b.s)||(ow[1]>ow[0]&&b.s<a.s))[a,b]=[b,a]}
+  const away=(()=>{if(!R.stars.length)return null;const L2=LIVE().filter(t=>!R.clubs.includes(t.n));const far=L2.filter(t=>R.stars.every(x=>Math.abs(t.s-x)>=1.5));return far.length>=2?far:L2.length>=2?L2:null})();
+  const pickF=ex=>{if(!away)return pickTeam(ex);let t,i=0;do{t=rnd(away)}while(ex&&t.n===ex&&i++<50);return{n:t.n,s:t.s,l:t.l}};
+  let a=pickF(),b=pickF(a.n);{const ow=owedStars(pairs);if((ow[0]>ow[1]&&a.s<b.s)||(ow[1]>ow[0]&&b.s<a.s))[a,b]=[b,a]}
   S.cur={sides:[{ps:pairs[0],t:a,k:MULT[a.s]},{ps:pairs[1],t:b,k:MULT[b.s]}],out:order.slice(N),fr:!!S.friendly};S.pick=[];save();render();reveal(S.cur.sides.map(sd=>({sd})));sayMatch();
 }
 const LGN=L.map(([lg,c])=>lg+' - '+c);
@@ -1421,7 +1426,7 @@ document.addEventListener('click',e=>{
     S.myt=S.myt||[];S.myt.push({n,s:st,l});document.getElementById('tn').value='';msg.textContent=n+' added to '+l+'.';S.tedl=l;document.getElementById('tlg').value=l;applyTeams();save();render();return}
   if(t.dataset.fr!=null){S.friendly=t.dataset.fr==='1';save();render();return}
   if(t.id==='frx'&&S.cur){S.cur.fr=!S.cur.fr;save();render();return}
-  if(t.id==='cx'&&S.cur){S.cur=null;S.edit=false;save();render();return}
+  if(t.id==='cx'&&S.cur){rejectCur();S.cur=null;S.edit=false;save();render();return}
   if(t.dataset.dsort){S.dsort=t.dataset.dsort;save();render();return}
   if(t.id==='vox'){S.voice=S.voice===false;if(!S.voice)hush();save();render();if(S.voice)say('Announcer is on. Let’s play!');return}
   if(t.dataset.prof!=null){openProf(t.dataset.prof);return}
