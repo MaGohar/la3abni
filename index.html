@@ -610,9 +610,10 @@ function draw(){
     m.sides[0].ps.forEach(x=>m.sides[1].ps.forEach(y=>{vs[key(x,y)]=(vs[key(x,y)]||0)+1}))});
   let pairs;
   if(N===2)pairs=[[four[0]],[four[1]]];
-  else if(N===3){// solo = whoever has played alone least; the other two pair up
-    const solo={};S.hist.forEach(m=>m.sides.forEach(sd=>{if(sd.ps.length===1)solo[sd.ps[0]]=(solo[sd.ps[0]]||0)+1}));
-    const sp=shuf(four).sort((a,b)=>(solo[a]||0)-(solo[b]||0));pairs=shuf([shuf(sp.slice(1)),[sp[0]]])}
+  else if(N===3){// solo rotates fairly: fewest solo games tonight, then whoever was alone longest ago — never the same person twice in a row if avoidable
+    const soloT={},lastSolo={};S.hist.forEach((m,i)=>m.sides.forEach(sd=>{if(sd.ps.length===1&&(m.sides[0].ps.length+m.sides[1].ps.length)===3){const p=sd.ps[0];lastSolo[p]=i;if(m.ses===S.ses)soloT[p]=(soloT[p]||0)+1}}));
+    const prev=(()=>{for(let i=S.hist.length-1;i>=0;i--){const m=S.hist[i];if(spOf(m)!=='fifa')continue;const sd=m.sides.find(x=>x.ps.length===1);return sd&&(m.sides[0].ps.length+m.sides[1].ps.length)===3?sd.ps[0]:''}return ''})();
+    const sp=shuf(four).sort((a,b)=>((a===prev)-(b===prev))||((soloT[a]||0)-(soloT[b]||0))||((lastSolo[a]??-1)-(lastSolo[b]??-1)));pairs=shuf([shuf(sp.slice(1)),[sp[0]]])}
   else{
   const [p,q,r,u]=four,splits=shuf([[[p,q],[r,u]],[[p,r],[q,u]],[[p,u],[q,r]]]);
   const cost=sp=>(tm[key(...sp[0])]||0)+(tm[key(...sp[1])]||0)+(sp.some(x=>lastPairs.includes(x.slice().sort().join())) ?5:0)+0.1*sp[0].reduce((a,x)=>a+sp[1].reduce((b,y)=>b+(vs[key(x,y)]||0),0),0);
