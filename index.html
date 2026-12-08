@@ -172,7 +172,7 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{background:var(--bg
 input::placeholder{color:var(--mut);opacity:.8}
 .gate-ics{display:inline-flex;gap:14px;color:var(--acc)}.gate-ics .ic{width:44px;height:44px;margin:0;stroke-width:1.6}
 .plan{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 12px}.plan .pl1{display:flex;justify-content:space-between;align-items:center}.plan .cd{font:800 34px/1 'Saira Condensed',sans-serif;color:var(--acc);text-align:right}.plan .cd small{display:block;font:600 11px Inter,sans-serif;color:var(--mut)}
-.plan>small{color:var(--mut);display:block;margin:4px 0}.plan ol{margin:6px 0 0;padding-left:18px}.plan li{margin:3px 0;color:var(--mut)}.plan li.nx{color:var(--ink)}.plan li.more{list-style:none;margin-left:-18px;font-size:13px}.plan.done{border-color:#5ee08a}
+.plan>small{color:var(--mut);display:block;margin:4px 0}.plan ol{margin:6px 0 0;padding-left:18px}.plan li{margin:3px 0;color:var(--mut)}.plan li.nx{color:var(--ink)}.plan li.more{list-style:none;margin-left:-18px;font-size:13px}.plan.done{border-color:#5ee08a}.lvl{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.lvl .pl1{display:flex;justify-content:space-between;gap:8px}.lvl .pl1 span{color:var(--acc);font-weight:700;white-space:nowrap}.lvl .bar{height:8px;border-radius:5px;background:var(--line);margin:6px 0;overflow:hidden}.lvl .bar i{display:block;height:100%;background:linear-gradient(90deg,#f5b84b,#5ee08a);border-radius:5px}.lvl small{color:var(--mut);display:block}.lvl.ok b{color:#5ee08a}#seabox .lvl{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
 tr.nq td{opacity:.55}.nqs{display:block;font-size:11px;color:var(--mut)}
 .nwm .md{font-size:22px}.nwm.gold{border-color:#ffd34d}.nwm.silver{border-color:#c9d1dc}.nwm.bronze{border-color:#cd8a4f}.nw div small+small{display:block}
 #wnsheet{position:fixed;inset:0;z-index:70;background:#000c;display:grid;place-items:end center;padding:12px}#wnsheet .box{width:min(520px,100%);max-height:88vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:20px}
@@ -328,9 +328,9 @@ nav.tabs5 a{position:relative}nav.tabs5 a[data-badge]:not([data-badge=""])::afte
 <div class="nights"><button id="newn">🌙 Start new night</button><button id="renn">✏️ Rename / date</button></div>
 <div class="nren" id="nren" hidden><input id="nrn" maxlength="30" aria-label="Night name"><input id="nrd" type="date" aria-label="Night date"><button id="nrs" class="pri">Save</button><button id="nrdel">Delete night</button></div>
 <p class="out" id="nmsg" style="margin:0 0 6px"></p>
-<div class="tabs" style="margin:6px 0 4px"><button data-rank="pts" id="rk1">Rank by points</button><button data-rank="ppm" id="rk2">Rank by points per match</button></div>
+<div class="tabs" style="margin:6px 0 4px"><button data-rank="pts" id="rk1">Rank by points</button><button data-rank="ppm" id="rk2">Rank by points per match</button><button data-rank="fair" id="rk3">⚖️ Fair rating</button></div><p class="out" id="fairnote" hidden>⚖️ Fair rating judges every result by how hard it was: who your partner was, who you faced and the clubs. Beat a strong side and you gain a lot; lose to a weak one and you drop more. Everyone starts at 1000. Ranked after 5 games.</p>
 <p class="out" style="font-size:13px;margin:4px 0">Pts/M = points ÷ matches played, fair for players who missed some days.</p>
-<div class="scroll"><table><thead><tr><th>Player</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th><th>Pts/M</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Player</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th><th id="tbLast">Pts/M</th></tr></thead><tbody id="tb"></tbody></table></div>
 <p><small>Tap a name to open their profile.</small></p>
 <div class="share"><button id="cp">📋 Copy table</button><a id="wa" href="https://wa.me/" target="_blank" rel="noopener">Share on WhatsApp</a></div>
 <textarea id="shtxt" hidden readonly aria-label="Table text to copy"></textarea>
@@ -338,7 +338,7 @@ nav.tabs5 a{position:relative}nav.tabs5 a[data-badge]:not([data-badge=""])::afte
 <section class="band vband" data-pg="matches"><div class="vchips"></div></section>
 <section class="band" data-pg="matches"><h2>📋 All matches</h2><p class="out" style="margin-top:0">Every match ever played, newest first. Use the 🌙 menu on a match to choose which night it was played in.</p><ul class="hist" id="hist"></ul></section>
 <section class="band" data-pg="table" hidden><h2>🏆 All-time table</h2><p class="out" style="margin-top:0">Every night added together (friendlies excluded). N = nights played.</p>
-<div class="scroll"><table><thead><tr><th>Player</th><th>N</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th><th>Pts/M</th></tr></thead><tbody id="tbAll"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Player</th><th>N</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th><th id="tbAllLast">Pts/M</th></tr></thead><tbody id="tbAll"></tbody></table></div>
 <div id="nwin"></div></section>
 <section class="band vband" data-pg="stats"><div class="vchips"></div></section>
 <section class="band" data-pg="stats"><h2>🥊 Head-to-head</h2>
@@ -368,7 +368,7 @@ small{color:var(--mut)}
 <section class="band" data-pg="stats"><h2>🏛️ Hall of fame</h2><p class="out" style="margin-top:0">All-time records across every night.</p><div class="hof" id="hof"></div></section>
 <section class="band" data-pg="stats" id="starsec"><h2>⭐ Team strength</h2><p class="out" style="margin-top:0">Who wins with weaker teams, and who leans on the big ones. Matsh only · follows the night filter.</p><div id="starbox"></div></section>
 <section class="band" data-pg="stats" id="medsec"><h2>🏅 Medal table</h2><p class="out" style="margin-top:0">The best player of each night gets a medal. Tougher nights (more players, more games, stronger field) give gold, easier ones silver or bronze.</p><div id="medbox"></div></section>
-<section class="band" data-pg="stats" id="sossec"><h2>📈 Who did they play against?</h2><p class="out" style="margin-top:0">Strength of the opponents and partners each player had, using everyone’s skill rating (3★ = average). Follows the game chips and night filter.</p><div id="sosbox"></div></section>
+<section class="band" data-pg="stats" id="sossec"><h2>📈 How hard was each season?</h2><p class="out" style="margin-top:0">Opponents and partners together — who has had it hardest and easiest. Follows the season and night filter.</p><div id="sosbox"></div></section>
 <section class="band" data-pg="stats"><h2>🤝 Duo stats</h2><p class="out" style="margin-top:0">How each pair does together. Follows what “Showing” is set to above the table.</p>
 <div class="tabs" style="margin-bottom:8px"><button data-dsort="win" id="ds1">Best win %</button><button data-dsort="pts" id="ds2">Most points</button><button data-dsort="p" id="ds3">Most played</button></div>
 <div class="scroll"><table><thead><tr><th>Duo</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Goals</th><th>Win %</th><th>Pts/M</th></tr></thead><tbody id="duo"></tbody></table></div>
@@ -419,17 +419,18 @@ const L=[
 ['A-League','Australia','Newcastle Jets:2,Macarthur FC:2,Melbourne City:1.5,Wellington Phoenix:1.5,Central Coast Mariners:1.5'],
 ['K League 1','South Korea','Ulsan HD:3,FC Anyang:2.5,Gwangju FC:2'],
 ['National team','International','France:5,England:5,Portugal:5,Spain:5,Brazil:5,Germany:5,Italy:5,Argentina:4.5,Netherlands:4.5,Belgium:4.5,Croatia:4.5,Senegal:4.5,Colombia:4,Morocco:4,Norway:4,Sweden:4,Turkey:4,Uruguay:4,Austria:4,Denmark:4,Poland:4,USA:4,Japan:4,Switzerland:4,Ukraine:4,Algeria:4,Czechia:4,Ecuador:4,Mexico:4,Scotland:4,South Korea:4,Canada:4,Paraguay:4,Greece:4,Congo DR:3.5,Ghana:3.5,Hungary:3.5,Wales:3.5,Bosnia & Herzegovina:3.5,Egypt:3.5,Ireland:3.5,Saudi Arabia:3.5,Iran:3.5,Romania:3.5,New Zealand:3.5,Tunisia:3.5,Puerto Rico:3.5,Cabo Verde:3,Iceland:3,Panama:3,South Africa:3,Australia:3,Finland:3,Haiti:3,Northern Ireland:3,Uzbekistan:3,Curaçao:3,Qatar:3,Indonesia:3,Jordan:2.5,Iraq:2.5']];
-const MULT={5:1,4.5:1.5,4:2,3.5:2.5,3:3,2.5:3.5,2:4,1.5:4.5,1:5,0.5:5.5};
+// softer team bonus (v2.1): +0.2 per ★ below 5 — upsets still pay more, but one lucky club can't run the table away. MULT0 = the old scale, kept only to recognise saved matches.
+const MULT={5:1,4.5:1.1,4:1.2,3.5:1.3,3:1.4,2.5:1.5,2:1.6,1.5:1.7,1:1.8,0.5:1.9},MULT0={5:1,4.5:1.5,4:2,3.5:2.5,3:3,2.5:3.5,2:4,1.5:4.5,1:5,0.5:5.5};
 const BASE={};const POOL=L.flatMap(([lg,c,l])=>l.split(',').map(x=>{const[n,st]=x.split(':');BASE[n]=+st;return{n,s:+st,l:lg+' - '+c}}));
 const LG={};POOL.forEach(t=>LG[t.n]=t.l);
 const lgOf=t=>LG[t.n]||t.l||'';
-const K=sd=>sd.k!=null?+sd.k:MULT[sd.t.s];
+const K=sd=>{const s=sd.t&&sd.t.s;if(sd.k==null||+sd.k===MULT0[s]||+sd.k===MULT[s])return MULT[s]??1;return +sd.k};// a hand-typed custom multiplier is kept
 // early-finish factor: 4-goal lead at minute m -> 1 + (90-m)/90 (minute 90 = x1, minute 45 = x1.5, minute 1 ~ x2)
 const tf=m=>m&&m.min?1+(90-Math.min(90,Math.max(1,m.min)))/90:1;
-// rating-gap factor: 1 + 0.25 × (opponent stars − own stars), kept between ×0.25 and ×2. Applies to every match, past ones included; saved scores are untouched.
-const RG=(sides,i)=>Math.min(2,Math.max(0.25,1+0.25*(sides[1-i].t.s-sides[i].t.s)));
-// lone-wolf factor: in 2v1 the solo player's points ×1.5, the pair's ×0.75
-const SZ=(sides,i)=>{const a=sides[i].ps.length,b=sides[1-i].ps.length;return a<b?1.5:a>b?0.75:1};
+// rating-gap factor: 1 + 0.1 × (opponent stars − own stars), kept between ×0.6 and ×1.5. Applies to every match, past ones included; saved scores are untouched.
+const RG=(sides,i)=>Math.min(1.5,Math.max(0.6,1+0.1*(sides[1-i].t.s-sides[i].t.s)));
+// lone-wolf factor: in 2v1 the solo player's points ×1.2, the pair's ×0.9 (our 2v1 games show solo vs pair is about even)
+const SZ=(sides,i)=>{const a=sides[i].ps.length,b=sides[1-i].ps.length;return a<b?1.2:a>b?0.9:1};
 const FMT={'2v2':[2,2],'2v1':[2,1],'1v1':[1,1]};const fmtN=()=>FMT[S.fmt||'2v2'];const need=()=>fmtN()[0]+fmtN()[1];
 // scoring factors the admin can switch on/off (Settings → Scoring factors)
 const FAC0={bonus:true,gap:true,speed:true,wolf:true,pr:false};
@@ -506,7 +507,8 @@ function nightFor(t){const day=gameDay(t);let x=S.sessions.find(z=>z.id===S.ses&
 function sortNights(){S.sessions.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);S.sessions.forEach((x,i)=>{if(!x.name||/^Night( \d+)?$/.test(x.name))x.name='Night '+(i+1)})}
 function pushM(m){S.rej=null;m.at=Date.now();m.ses=nightFor(m.at);const fairG=['fifa','padel'].includes(spOf(m));const exp=fairG?PLANNEXT:'';S.hist.push(m);
   if(fairG&&!m.fr)setTimeout(()=>{const pr=planRound();if(!pr)return;const off=exp&&splitKey(m.sides.map(x=>x.ps))!==exp;
-    flash(pr.left?`${off?'📋 Plan updated — ':'✓ '}${pr.left} match${pr.left>1?'es':''} left in fair round ${pr.round}`:'🏁 Fair round complete — everyone had a fair go!');if(!pr.left)say('Fair round complete.')},1200);return S.hist.length}
+    const lv=pr.lg.G.length<2?'':pr.levelAt===0?' · ⚖️ Level ground ✓':` · ⚖️ ${LVSP!=null&&pr.spread>LVSP+0.003?'gap grew — ':LVSP!=null&&pr.spread<LVSP-0.003?'gap closing — ':''}${pr.levelAt?pr.levelAt+' to level ground':'level ground needs more nights'}`;
+    flash((pr.left?`${off?'📋 Plan updated — ':'✓ '}${pr.left} match${pr.left>1?'es':''} left in fair round ${pr.round}`:'🏁 Fair round complete — everyone had a fair go!')+lv);LVSP=pr.spread;if(!pr.left)say('Fair round complete.')},1200);return S.hist.length}
 const fix=()=>{bindS();ensureSeasons();if(S.sessions&&S.sessions.length)sortNights();if(!FEAT_EST&&S.cg==='est')S.cg='fifa';document.querySelectorAll('.fest').forEach(x=>x.hidden=!FEAT_EST);document.querySelectorAll('.fmaf').forEach(x=>x.hidden=!FEAT_MAF);if(!FEAT_MAF&&S.cg==='mafia')S.cg='fifa';if(CG()==='padel'&&S.fmt==='2v1')S.fmt='2v2';if(!S.estPick)S.estPick=[];if(!S.players)S.players=PL0.map(n=>({n,on:true}));if(!S.mode)S.mode='random';
   if(!S.sessions){S.sessions=[{id:'n1',name:'Night 1',date:S.hist.length&&S.hist[0].ses==='n1'?'2026-12-03':today()}];S.ses='n1';S.hist.forEach(m=>{if(!m.ses)m.ses='n1'})}
   if(!S.ses)S.ses=S.sessions.at(-1).id;0};
@@ -544,7 +546,7 @@ if(!S)S=blank([]);
 fix();applyTeams();
 // one-time: re-rate all teams in saved matches to the latest ratings (ratings sheet, Dec 4)
 function migrateNat(){if(S.ratev===4)return;const fixT=sd=>{const t=sd.t;if(!t||BASE[t.n]==null)return;
-  const old=t.s,nw=BASE[t.n];if(old===nw)return;if(sd.k===MULT[old])sd.k=MULT[nw];t.s=nw};
+  const old=t.s,nw=BASE[t.n];if(old===nw)return;if(sd.k===MULT[old]||sd.k===MULT0[old])sd.k=MULT[nw];t.s=nw};
   S.hist.forEach(m=>m.sides.forEach(fixT));if(S.cur)S.cur.sides.forEach(fixT);
   if(S.tov)Object.keys(S.tov).forEach(n=>{if(S.tov[n])delete S.tov[n].s});
   S.natv=2;S.ratev=4;applyTeams()}
@@ -584,7 +586,7 @@ function applyTeams(){for(let i=POOL.length-1;i>=0;i--)if(POOL[i].mine)POOL.spli
   POOL.forEach(t=>{const o=(S.tov||{})[t.n];t.s=o&&o.s?o.s:(t.mine?t.s:BASE[t.n]);t.off=!!(o&&o.off)})}
 const LIVE=()=>POOL.filter(t=>!t.off);
 // fairness for team strength: how many stars a side is "owed" vs the league average of teams each player has been given
-function owedStars(pairs){const tot={},n={};let all=0,cnt=0;S.hist.forEach(m=>{if(spOf(m)!=='fifa')return;m.sides.forEach(sd=>{if(!sd.t||sd.t.s==null)return;sd.ps.forEach(p=>{tot[p]=(tot[p]||0)+ +sd.t.s;n[p]=(n[p]||0)+1;all+= +sd.t.s;cnt++})})});
+function owedStars(pairs){const tot={},n={},se=curSeason();let all=0,cnt=0;S.hist.forEach(m=>{if(spOf(m)!=='fifa'||!inSeason(m,se))return;m.sides.forEach(sd=>{if(!sd.t||sd.t.s==null)return;sd.ps.forEach(p=>{tot[p]=(tot[p]||0)+ +sd.t.s;n[p]=(n[p]||0)+1;all+= +sd.t.s;cnt++})})});
   const avg=cnt?all/cnt:3;return pairs.map(ps=>ps.reduce((a,p)=>a+(avg-(n[p]?tot[p]/n[p]:avg)),0)/ps.length)}
 const pickTeam=ex=>{const L2=LIVE();let t;do{t=rnd(L2)}while(ex&&t.n===ex&&L2.length>1);return{n:t.n,s:t.s,l:t.l}};
 
@@ -622,6 +624,24 @@ function skipAll(){clearTimeout(RT);RQ=[];document.getElementById('pk').hidden=t
 // fair round: the shortest list of matches so everyone partners everyone (2v2), everyone goes solo (2v1) or everyone meets everyone (1v1) tonight
 const pk2=(a,b)=>[a,b].sort().join('|');
 function combos(arr,k){const out=[];const go=(i,acc)=>{if(acc.length===k){out.push(acc.slice());return}for(let j=i;j<arr.length;j++){acc.push(arr[j]);go(j+1,acc);acc.pop()}};go(0,[]);return out}
+// ⚖️ Level ground — how hard each player's season has been: opponents' skill minus the partner's skill (no partner = 3★). 0 = average.
+// Clubs are left out on purpose: the star multipliers make a weaker club worth MORE points per match, so clubs are kept equal by owedStars instead.
+function lgList(){const se=curSeason(),sp=CG();return S.hist.filter(m=>!m.fr&&m.sides&&m.sides.length===2&&m.g&&spOf(m)===sp&&inSeason(m,se))}
+function mDiff(sides,stars,R){const o={},sk=p=>R[p]??3;sides.forEach((sd,i)=>{const op=sides[1-i];sd.forEach(p=>{const mate=sd.filter(q=>q!==p);o[p]=op.reduce((a,q)=>a+sk(q),0)/op.length-(mate.length?mate.reduce((a,q)=>a+sk(q),0)/mate.length:3)})});return o}
+const mStars=m=>m.sides.map(sd=>spOf(m)==='fifa'&&sd.t&&+sd.t.s?+sd.t.s:0);
+function diffMap(list){const R={};stats(list).forEach(r=>{if(r.P)R[r.p]=3+2*(r.W-r.L)/(r.P+4)});const T={},N={},O={},Pa={},C={};
+  list.forEach(m=>{const st=mStars(m),sides=m.sides.map(sd=>sd.ps);if(!sides[0].length||!sides[1].length)return;const d=mDiff(sides,st,R);
+    sides.forEach((sd,i)=>sd.forEach(p=>{const mate=sd.filter(q=>q!==p);O[p]=(O[p]||0)+sides[1-i].reduce((a,q)=>a+(R[q]??3),0)/sides[1-i].length;Pa[p]=(Pa[p]||0)+(mate.length?(R[mate[0]]??3):3);C[p]=(C[p]||0)+(st[1-i]-st[i])}));
+    for(const p in d){T[p]=(T[p]||0)+d[p];N[p]=(N[p]||0)+1}});
+  return{R,T,N,O,Pa,C}}
+const LG_TOL=0.2;
+// the season must be level for everyone here tonight or seen in the last 2 nights (3+ games) — so a player who stopped coming can't block it forever
+function lgGroup(list,D){const ses=new Set(list.map(m=>m.ses)),ord=S.sessions.map(x=>x.id).filter(id=>ses.has(id)).slice(-2),g=new Set(ON());
+  list.forEach(m=>{if(ord.includes(m.ses))m.sides.forEach(sd=>sd.ps.forEach(p=>g.add(p)))});return [...g].filter(p=>(D.N[p]||0)>=3)}
+const lgSpread=(T,N,G)=>{const v=G.filter(p=>N[p]).map(p=>T[p]/N[p]);return v.length>1?Math.max(...v)-Math.min(...v):0};
+function lgState(){const list=lgList(),D=diffMap(list),G=lgGroup(list,D),avg=p=>D.N[p]?D.T[p]/D.N[p]:0,sp=lgSpread(D.T,D.N,G),so=G.slice().sort((a,b)=>avg(a)-avg(b));
+  return{list,D,G,spread:sp,level:sp<=LG_TOL,easy:so[0],hard:so.at(-1),avg}}
+const lgDebt=(sides,avg,G)=>{const mean=G.length?G.reduce((a,p)=>a+avg(p),0)/G.length:0;return sides.map(x=>x.reduce((a,p)=>a+(mean-avg(p)),0)/x.length)};
 function genMatches(P,N){const out=[];if(N===4)combos(P,4).forEach(([a,b,c,d])=>{out.push([[a,b],[c,d]],[[a,c],[b,d]],[[a,d],[b,c]])});else if(N===3)combos(P,3).forEach(t=>t.forEach(s=>out.push([t.filter(x=>x!==s),[s]])));else combos(P,2).forEach(([a,b])=>out.push([[a],[b]]));return out}
 function mItems(sides,N){if(N===4)return sides.map(x=>'part:'+pk2(...x));if(N===3){const so=sides.find(x=>x.length===1);return so?['solo:'+so[0]]:[]}return ['opp:'+pk2(sides[0][0],sides[1][0])]}
 const splitKey=sides=>sides.map(x=>x.slice().sort().join('+')).sort().join(' v ');
@@ -629,16 +649,41 @@ function planRound(extra){if(!S||!['fifa','padel'].includes(CG())||S.mode==='cus
   const H=S.hist.filter(m=>m.ses===S.ses&&counted(m)&&spOf(m)===CG()).map(m=>m.sides.map(x=>x.ps));if(extra)H.push(extra);
   const cnt={},played={};Pp.forEach(p=>played[p]=0);const add=sd=>{if(sd.flat().length!==N)return;sd.flat().forEach(p=>{if(p in played)played[p]++});mItems(sd,N).forEach(k=>cnt[k]=(cnt[k]||0)+1)};H.forEach(add);
   const all=N===4?combos(Pp,2).map(([a,b])=>'part:'+pk2(a,b)):N===3?Pp.map(p=>'solo:'+p):combos(Pp,2).map(([a,b])=>'opp:'+pk2(a,b));
-  const base=Math.min(...all.map(k=>cnt[k]||0)),needS=new Set(all.filter(k=>(cnt[k]||0)===base));const cands=genMatches(Pp,N),plan=[];let last=H.length?splitKey(H[H.length-1]):'';
-  for(let g=0;needS.size&&g<40;g++){let best=null,bs=-1e9,bc=0;const mn=Math.min(...Pp.map(p=>played[p]));cands.forEach(sd=>{let sc=0,cv=0;mItems(sd,N).forEach(k=>{if(needS.has(k)){sc+=100;cv++}});sc-=6*sd.flat().reduce((a,p)=>a+played[p]-mn,0);if(splitKey(sd)===last)sc-=1000;sc+=((sd.flat().join().length*7+g)%5)*0.01;if(sc>bs){bs=sc;best=sd;bc=cv}});
-    if(!best||!bc)break;plan.push(best);add(best);mItems(best,N).forEach(k=>needS.delete(k));last=splitKey(best)}
-  return{plan,round:base+1,goal:all.length,left:plan.length}}
+  // season-wide catch-up: how often each pair of present players has met (partners or opponents) this season, tonight included
+  const met={},se=curSeason();S.hist.forEach(m=>{if(!counted(m)||spOf(m)!==CG()||!inSeason(m,se))return;const ps=m.sides.flatMap(x=>x.ps);combos(ps,2).forEach(([a,b])=>{const k=pk2(a,b);met[k]=(met[k]||0)+1})});
+  if(extra)combos(extra.flat(),2).forEach(([a,b])=>{const k=pk2(a,b);met[k]=(met[k]||0)+1});
+  const metMax=Math.max(1,...combos(Pp,2).map(([a,b])=>met[pk2(a,b)]||0));
+  const catchUp=sd=>{const pr=combos(sd.flat(),2);return 10*pr.reduce((a,[x,y])=>a+1-(met[pk2(x,y)]||0)/metMax,0)/pr.length};
+  // level ground: simulate how each candidate changes everyone's season difficulty (the side that had it easier gets the weaker club)
+  const L0=lgState(),T={...L0.D.T},Nn={...L0.D.N},R0=L0.D.R,G=L0.G,avD=p=>Nn[p]?T[p]/Nn[p]:0;
+  const simSt=()=>[0,0];
+  const dOf=sd=>mDiff(sd,simSt(sd),R0),applyD=sd=>{const d=dOf(sd);for(const p in d){T[p]=(T[p]||0)+d[p];Nn[p]=(Nn[p]||0)+1}};
+  const balGain=sd=>{const d=dOf(sd),T2={...T},N2={...Nn};for(const p in d){T2[p]=(T2[p]||0)+d[p];N2[p]=(N2[p]||0)+1}return lgSpread(T,Nn,G)-lgSpread(T2,N2,G)};
+  if(extra)applyD(extra);const spread0=lgSpread(T,Nn,G);
+  // part-timers: fewer nights this season = they play more while they're here, so they catch up fast
+  const nts={};L0.list.forEach(m=>m.sides.forEach(sd=>sd.ps.forEach(p=>(nts[p]=nts[p]||new Set()).add(m.ses))));const mxN=Math.max(1,...Pp.map(p=>nts[p]?nts[p].size:0));
+  const wt={};Pp.forEach(p=>wt[p]=Math.max(0.25,Math.min(1,(nts[p]?nts[p].size:0)/mxN)));
+  const base=Math.min(...all.map(k=>cnt[k]||0)),needS=new Set(all.filter(k=>(cnt[k]||0)===base));const cands=genMatches(Pp,N),plan=[];let levelAt=spread0<=LG_TOL?0:null;let last=H.length?splitKey(H[H.length-1]):'';
+  for(let g=0;needS.size&&g<40;g++){let best=null,bs=-1e9,bc=0;const mn=Math.min(...Pp.map(p=>played[p]));cands.forEach(sd=>{let sc=0,cv=0;mItems(sd,N).forEach(k=>{if(needS.has(k)){sc+=100;cv++}});sc-=6*sd.flat().reduce((a,p)=>a+(played[p]-mn)*wt[p],0);sc+=4*sd.flat().reduce((a,p)=>a+1-wt[p],0);if(splitKey(sd)===last)sc-=1000;sc+=catchUp(sd)+300*balGain(sd);sc+=((sd.flat().join().length*7+g)%5)*0.01;if(sc>bs){bs=sc;best=sd;bc=cv}});
+    if(!best||!bc)break;plan.push(best);add(best);mItems(best,N).forEach(k=>needS.delete(k));combos(best.flat(),2).forEach(([a,b])=>{const k=pk2(a,b);met[k]=(met[k]||0)+1});applyD(best);if(levelAt==null&&lgSpread(T,Nn,G)<=LG_TOL)levelAt=plan.length;last=splitKey(best)}
+  const roundLeft=plan.length;
+  // still not level after the round? keep suggesting the matches that close the gap fastest (up to 12 more)
+  for(let g=0;levelAt==null&&g<12;g++){let best=null,bs=-1e9,bg=0;const mn=Math.min(...Pp.map(p=>played[p]));
+    cands.forEach(sd=>{const gain=balGain(sd);let sc=300*gain-6*sd.flat().reduce((a,p)=>a+(played[p]-mn)*wt[p],0)+4*sd.flat().reduce((a,p)=>a+1-wt[p],0)+catchUp(sd);if(splitKey(sd)===last)sc-=1000;if(sc>bs){bs=sc;best=sd;bg=gain}});
+    if(!best||bg<=0.0005)break;plan.push(best);add(best);applyD(best);last=splitKey(best);if(lgSpread(T,Nn,G)<=LG_TOL)levelAt=plan.length}
+  return{plan,round:base+1,goal:all.length,left:roundLeft,levelAt,spread:spread0,lg:L0}}
 const vsTxt=sd=>sd.map(x=>x.join(' & ')).join(' vs ');
 let PLANNEXT='';
+let LVSP=null;
+function lvBox(pr){const L=pr.lg;if(L.G.length<2)return '';LVSP=pr.spread;const pct=Math.max(4,Math.min(100,Math.round(100-pr.spread/0.8*100)));
+  if(pr.levelAt===0)return `<div class="lvl ok"><b>⚖️ Level ground ✓</b><small>Everyone’s ${esc(curSeason().name)} has been about equally hard.</small></div>`;
+  const away=[L.easy,L.hard].filter(p=>!ON().includes(p));
+  return `<div class="lvl"><div class="pl1"><b>⚖️ Level ground</b><span>${pr.levelAt?`${pr.levelAt} match${pr.levelAt>1?'es':''} to go`:'needs more nights'}</span></div><div class="bar"><i style="width:${pct}%"></i></div>
+    <small>${esc(L.easy)} has had the easiest season, ${esc(L.hard)} the hardest${away.length?` — ${away.map(esc).join(' & ')} not here tonight`:''}. Suggested matches even it out.</small></div>`}
 function planCard(){const pr=planRound();if(!pr)return '';PLANNEXT=pr.plan[0]?splitKey(pr.plan[0]):'';const fmtTxt={4:'everyone partners everyone',3:'everyone goes solo once',2:'everyone plays everyone'}[need()];
-  if(!pr.plan.length)return `<div class="plan done"><b>✅ Fair round complete</b><small>${fmtTxt}. The next draw starts a new round.</small></div>`;
-  return `<div class="plan"><div class="pl1"><b>🗓️ Fair round ${pr.round}</b><span class="cd">${pr.left}<small>match${pr.left>1?'es':''} left</small></span></div><small>Goal: ${fmtTxt} tonight — suggested so nobody is stuck with the same partner or the same job.</small>
-    <ol>${pr.plan.slice(0,3).map((sd,i)=>`<li class="${i?'':'nx'}">${i?'':'<b>Up next · </b>'}${esc(vsTxt(sd))}</li>`).join('')}${pr.plan.length>3?`<li class="more">+${pr.plan.length-3} more</li>`:''}</ol></div>`}
+  if(!pr.plan.length)return `<div class="plan done"><b>✅ Fair round complete</b><small>${fmtTxt}. The next draw starts a new round.</small>${lvBox(pr)}</div>`;
+  return `<div class="plan"><div class="pl1"><b>🗓️ Fair round ${pr.round}</b><span class="cd">${pr.left}<small>match${pr.left>1?'es':''} left</small></span></div><small>Goal: ${fmtTxt} tonight. People who met least this season come first, so anyone who missed nights catches up.</small>
+    <ol>${pr.plan.slice(0,3).map((sd,i)=>`<li class="${i?'':'nx'}">${i?'':'<b>Up next · </b>'}${esc(vsTxt(sd))}</li>`).join('')}${pr.plan.length>3?`<li class="more">+${pr.plan.length-3} more</li>`:''}</ol>${lvBox(pr)}</div>`}
 function rejectCur(){const c=S.cur;if(!c||c.sp&&c.sp!=='padel')return;const R=S.rej||(S.rej={splits:[],solos:[],clubs:[],stars:[]});
   R.splits.push(c.sides.map(sd=>sd.ps.slice().sort().join()).sort().join('|'));const so=c.sides.find(sd=>sd.ps.length===1&&c.sides.some(x=>x.ps.length===2));if(so)R.solos.push(so.ps[0]);
   c.sides.forEach(sd=>{if(sd.t&&sd.t.n&&c.sp!=='padel'){R.clubs.push(sd.t.n);R.stars.push(+sd.t.s)}})}
@@ -652,7 +697,7 @@ function draw(){if(S.cur)rejectCur();const R=S.rej||{splits:[],solos:[],clubs:[]
   const last=S.hist.at(-1),lastPairs=last?last.sides.map(s=>s.ps.slice().sort().join()):[];
   // fair pairs: of the 3 ways to split 4 players, use the one whose partners have teamed up least (all-time), then faced each other least
   const key=(x,y)=>[x,y].sort().join('|'),tm={},vs={},tmT={},vsT={},sp0=CG();
-  S.hist.forEach(m=>{if(spOf(m)!==sp0)return;const tn=m.ses===S.ses;m.sides.forEach(sd=>{if(sd.ps.length===2){const k=key(...sd.ps);tm[k]=(tm[k]||0)+1;if(tn)tmT[k]=(tmT[k]||0)+1}});
+  const se0=curSeason();S.hist.forEach(m=>{if(spOf(m)!==sp0||!inSeason(m,se0))return;const tn=m.ses===S.ses;m.sides.forEach(sd=>{if(sd.ps.length===2){const k=key(...sd.ps);tm[k]=(tm[k]||0)+1;if(tn)tmT[k]=(tmT[k]||0)+1}});
     m.sides[0].ps.forEach(x=>m.sides[1].ps.forEach(y=>{const k=key(x,y);vs[k]=(vs[k]||0)+1;if(tn)vsT[k]=(vsT[k]||0)+1}))});
   let pairs;
   if(N===2)pairs=[[four[0]],[four[1]]];
@@ -703,9 +748,10 @@ function renderNights(){const vid=TVW()==='all'?'all':viewId();
   const champs=S.sessions.map(x=>({x,st:stats(S.hist.filter(m=>m.ses===x.id))})).filter(o=>o.x.id!==S.ses&&o.st[0]&&o.st[0].Pts>0);
   document.getElementById('nmsg').textContent=champs.length?'Past winners: '+champs.map(o=>o.x.name+' — '+o.st[0].p).join(' · '):''}
 function tableText(){const st=stats(viewHist()),ppm=r=>r.P?r.Pts/r.P:0;
-  const v=(S.rank==='ppm'?st.slice().sort((a,b)=>ppm(b)-ppm(a)||b.Pts-a.Pts):st).filter(r=>r.P);
+  const FAIR=S.rank==='fair'&&['fifa','padel'].includes(CG()),FM=FAIR?fairMap(viewHist().filter(counted)):null,fr=p=>FM&&FM.R[p]!=null?Math.round(FM.R[p]):1000;
+  let v=(FAIR?st.slice().sort((a,b)=>fr(b.p)-fr(a.p)):S.rank==='ppm'?st.slice().sort((a,b)=>ppm(b)-ppm(a)||b.Pts-a.Pts):st).filter(r=>r.P);if(FAIR)v=v.filter(r=>r.P>=FAIRMIN).concat(v.filter(r=>r.P<FAIRMIN));
   const title=TVW()==='all'?'All time':sesName(viewId());const md=['🥇','🥈','🥉'];
-  return `${PADEL()?'🎾 La3abni Padel':'🎮 La3abni Matsh'} · ${S.lname||'La3abni'} — ${title}\n`+v.map((r,i)=>`${md[i]||(i+1)+'.'} ${r.p} — ${+r.Pts.toFixed(1)} pts (${r.P}P ${r.W}W ${r.D}D ${r.L}L, ${+ppm(r).toFixed(2)} per match)`).join('\n')}
+  return `${PADEL()?'🎾 La3abni Padel':'🎮 La3abni Matsh'} · ${S.lname||'La3abni'} — ${title}\n`+v.map((r,i)=>`${md[i]||(i+1)+'.'} ${r.p} — ${FAIR?`⚖️ ${fr(r.p)}${r.P<FAIRMIN?' (not ranked yet)':''} · `:''}${+r.Pts.toFixed(1)} pts (${r.P}P ${r.W}W ${r.D}D ${r.L}L, ${+ppm(r).toFixed(2)} per match)`).join('\n')+(FAIR?'\n⚖️ Fair rating: every result judged by partner, opponents and clubs':'')}
 function renderH2H(){const a=document.getElementById('ha'),b=document.getElementById('hb'),all=ALL();
   const va=a.value||all[0],vb=b.value||all[1];
   a.innerHTML=all.map(p=>`<option ${p===va?'selected':''}>${esc(p)}</option>`).join('');b.innerHTML=all.map(p=>`<option ${p===vb?'selected':''}>${esc(p)}</option>`).join('');
@@ -822,7 +868,7 @@ const LOCKED={undo:1,reset:1,ximp:1,nrdel:1,lgdel:1};
 const undoHitsResults=()=>UNDO.length&&JSON.stringify(JSON.parse(UNDO.at(-1)).hist)!==JSON.stringify(S.hist);
 let ADMNEXT=null;
 function askAdmin(next){if(CUR!==MAIN&&S.adminHash){const m=document.getElementById('lgmsg')||document.getElementById('msg');flash('🔒 Only the league creator or Marwan can do that.');if(m)m.textContent='🔒 Only the league creator or Marwan can do that.';return}ADMNEXT=next;const a=document.getElementById('adm');a.hidden=false;document.getElementById('admerr').textContent='';const i=document.getElementById('admpw');i.value='';setTimeout(()=>i.focus(),50)}
-const FACI=[['bonus','🛡️ Team bonus','Weaker team (fewer stars) = bigger bonus'],['gap','⚖️ Rating gap','Beat a stronger team → more points; a weaker one → fewer'],['speed','⚡ Speed','Win by 4 goals early → up to ×2'],['wolf','🐺 Lone wolf (2 vs 1)','Solo player ×1.5, the pair ×0.75'],['pr','⭐ Player rating','Earned from results: win more → higher rating. Beating better players pays more']];
+const FACI=[['bonus','🛡️ Team bonus','Weaker team (fewer stars) = bigger bonus'],['gap','⚖️ Rating gap','Beat a stronger team → more points; a weaker one → fewer'],['speed','⚡ Speed','Win by 4 goals early → up to ×2'],['wolf','🐺 Lone wolf (2 vs 1)','Solo player ×1.2, the pair ×0.9'],['pr','⭐ Player rating','Earned from results: win more → higher rating. Beating better players pays more']];
 function renderHow(){const h=document.getElementById('howpts');if(!h)return;
   if(MAF()){h.innerHTML=`<p class="big1">Every player on <span>their own phone</span>. Find the <span>Mafia</span>. 🕵️</p><div class="how">
     <div class="rule"><b>📱 Joining</b><p>One phone starts the game and narrates. Everyone else opens La3abni, goes to 🕵️ La3abni Mafia, taps “Who are you?” and sees their role privately.</p></div>
@@ -862,10 +908,10 @@ function renderHow(){const h=document.getElementById('howpts');if(!h)return;
     <div class="ex" style="margin-top:10px">Example: win <b>6–4 6–0 3–6 6–2</b> → 3 sets to 1 = 2 + ½ bagel = <b>2.5 points</b></div>`;return}const f=FAC(),r=(k,t,d)=>`<div class="rule ${k&&!f[k]?'off':''}"><b>${t}</b>${k&&!f[k]?' <small>(off)</small>':''}<p>${d}</p></div>`;
   h.innerHTML=`<p class="big1">Win by more goals, with a <span>weaker team</span>, against <span>stronger opponents</span> → more points.</p>
   <div class="how">${r('','⚽ Goal difference','The base of everything: win 3–1 → 2. Only winners score; a loss is 0.')}
-  ${r('bonus','🛡️ Team bonus','Weaker team = bigger multiplier. 5★ ×1 · 4★ ×2 · 3★ ×3 · 2★ ×4 · ½★ ×5.5. Win with Wrexham, get rich.')}
-  ${r('gap','⚖️ Rating gap','Beat a stronger team → up to ×2. Beat a weaker one → as low as ×0.25. Bullying small teams doesn’t pay.')}
+  ${r('bonus','🛡️ Team bonus','Weaker team = bigger multiplier. 5★ ×1 · 4★ ×1.2 · 3★ ×1.4 · 2★ ×1.6 · ½★ ×1.9. Upsets pay — without one lucky club running away with the table.')}
+  ${r('gap','⚖️ Rating gap','Beat a stronger team → up to ×1.5. Beat a weaker one → as low as ×0.6. Bullying small teams doesn’t pay.')}
   ${R4()?r('speed','⚡ Speed','Lead by 4 and it’s over. The earlier it ends, the bigger the boost: minute 45 = ×1.5, minute 10 ≈ ×1.9.'):''}
-  ${r('wolf','🐺 Lone wolf','Playing alone against two? Your points ×1.5 (the pair ×0.75).')}
+  ${r('wolf','🐺 Lone wolf','Playing alone against two? Your points ×1.2 (the pair ×0.9).')}
   ${r('pr','⭐ Player rating','Beat players with a better record than yours → more points.')}
   ${r('','🤝 Draw','Everyone gets their team bonus — so even a draw with a weak team is worth something.')}</div>
   <div class="ex" style="margin-top:10px">Example: <b>Wrexham (3.5★)</b> beat <b>Barcelona (5★)</b> 3–1<br>2 goals × 2.5 bonus × 1.38 rating gap = <b>6.9 points each</b></div>`}
@@ -1270,22 +1316,27 @@ function renderMedals(){const b=document.getElementById('medbox');if(!b||!S)retu
 
 // ---- 📈 STRENGTH OF SCHEDULE: how strong were the opponents (and partners) each player faced
 function renderSOS(){const b=document.getElementById('sosbox');if(!b||!S)return;
-  const H=viewHist().filter(m=>m.sides&&m.sides.length===2&&spOf(m)!=='skru'&&spOf(m)!=='mafia');
-  const st=stats(H),R={};st.forEach(r=>R[r.p]=3+2*(r.W-r.L)/(r.P+4));
-  const o={};H.forEach(m=>m.sides.forEach((sd,i)=>{const opp=m.sides[1-i].ps.filter(p=>R[p]!=null),mates=sd.ps;
-    mates.forEach(p=>{const x=o[p]||(o[p]={p,n:0,opp:0,on:0,par:0,pn:0});x.n++;if(opp.length){x.opp+=opp.reduce((a,q)=>a+R[q],0)/opp.length;x.on++}
-      const pr=mates.filter(q=>q!==p&&R[q]!=null);if(pr.length){x.par+=pr.reduce((a,q)=>a+R[q],0)/pr.length;x.pn++}})}));
-  const rows=Object.values(o).filter(x=>x.n>=3&&x.on);if(!rows.length){b.innerHTML='<div class="empty">Play a few more games to see this.</div>';return}
-  rows.forEach(x=>{x.ao=x.opp/x.on;x.ap=x.pn?x.par/x.pn:null;x.r=R[x.p]});const f=v=>v==null?'—':v.toFixed(1)+'★';
-  const hard=rows.slice().sort((a,c)=>c.ao-a.ao)[0],easy=rows.slice().sort((a,c)=>a.ao-c.ao)[0],help=rows.filter(x=>x.ap!=null).sort((a,c)=>c.ap-a.ap)[0];
-  b.innerHTML=`<div class="tiles"><div class="tile"><small>🧗 Toughest opponents</small><b style="font-size:22px">${esc(hard.p)}</b><span>faced ${f(hard.ao)} on average</span></div>
-    <div class="tile"><small>🛋️ Easiest opponents</small><b style="font-size:22px">${esc(easy.p)}</b><span>faced ${f(easy.ao)} on average</span></div>
-    ${help?`<div class="tile"><small>🤝 Best partners</small><b style="font-size:22px">${esc(help.p)}</b><span>partners averaged ${f(help.ap)}</span></div>`:''}</div>
-    <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Player</th><th>Skill</th><th>Opponents</th><th>Partners</th><th>Games</th></tr></thead><tbody>
-    ${rows.sort((a,c)=>c.ao-a.ao).map(x=>`<tr><td>${esc(x.p)}</td><td>${f(x.r)}</td><td class="${x.ao>=3.2?'dn':x.ao<=2.8?'up':''}">${f(x.ao)}</td><td>${f(x.ap)}</td><td>${x.n}</td></tr>`).join('')}</tbody></table></div>
-    <p class="out" style="font-size:12px">Skill = 3★ + wins and losses (more games, more certain). Opponents in red were tougher than average, green easier. A player with easy opponents has had it a bit easier, and the other way round.</p>`}
+  const H=viewHist().filter(m=>!m.fr&&m.sides&&m.sides.length===2&&m.g&&['fifa','padel'].includes(spOf(m)));const D=diffMap(H);
+  const rows=Object.keys(D.N).filter(p=>D.N[p]>=3).map(p=>{const n=D.N[p];return{p,n,r:D.R[p]??3,ao:D.O[p]/n,ap:D.Pa[p]/n,cg:D.C[p]/n,ov:D.T[p]/n}});
+  if(rows.length<2){b.innerHTML='<div class="empty">Play a few more games to see this.</div>';return}
+  const f=v=>v.toFixed(1)+'★',sg=v=>(v>0?'+':'')+v.toFixed(2),so=rows.slice().sort((a,c)=>c.ov-a.ov),sp=so[0].ov-so.at(-1).ov;
+  b.innerHTML=`<div class="tiles"><div class="tile"><small>🧗 Hardest season</small><b style="font-size:22px">${esc(so[0].p)}</b><span>${sg(so[0].ov)} overall</span></div>
+    <div class="tile"><small>🛋️ Easiest season</small><b style="font-size:22px">${esc(so.at(-1).p)}</b><span>${sg(so.at(-1).ov)} overall</span></div>
+    <div class="tile"><small>⚖️ Gap</small><b style="font-size:22px">${sp<=LG_TOL?'Level':sp.toFixed(2)}</b><span>${sp<=LG_TOL?'about equally hard':'level under '+LG_TOL}</span></div></div>
+    <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Player</th><th>Overall</th><th>Opp.</th><th>Partner</th><th>Own club</th><th>P</th></tr></thead><tbody>
+    ${so.map(x=>`<tr><td>${esc(x.p)}</td><td class="${x.ov>=0.1?'dn':x.ov<=-0.1?'up':''}"><b>${sg(x.ov)}</b></td><td>${f(x.ao)}</td><td>${f(x.ap)}</td><td>${Math.abs(x.cg)<0.05?'even':(x.cg<0?'+':'−')+Math.abs(x.cg).toFixed(1)+'★'}</td><td>${x.n}</td></tr>`).join('')}</tbody></table></div>
+    <p class="out" style="font-size:12px">Overall = opponents’ skill − your partner’s skill (solo counts as an average 3★ partner). Own club: + = you usually had the stronger club — kept apart because the star bonus makes a weaker club worth more points, so the draw evens clubs out separately. Red = harder season than average, green = easier. Opponents alone mislead: the best player can never face himself, so his opponents always look weaker.</p>`}
 
 // ---- 🏅 night medals: the night's best player gets gold / silver / bronze depending on how tough the night was
+// ⚖️ Fair rating (Elo, like the FIFA world ranking): each result is judged against who you had with you, who you faced and the clubs —
+// beat stronger sides and gain more, lose to weaker ones and drop more. Everyone starts at 1000.
+function fairMap(list){const R={},P={};const g=p=>R[p]??1000;
+  list.forEach(m=>{if(m.fr||!m.sides||m.sides.length!==2||!m.g||!['fifa','padel'].includes(spOf(m)))return;const [a,b]=m.sides;if(!a.ps.length||!b.ps.length)return;
+    const cl=sd=>spOf(m)==='fifa'&&sd.t&&+sd.t.s?60*(+sd.t.s):0,ra=a.ps.reduce((x,p)=>x+g(p),0)/a.ps.length+cl(a),rb=b.ps.reduce((x,p)=>x+g(p),0)/b.ps.length+cl(b);
+    const E=1/(1+Math.pow(10,(rb-ra)/400)),d=m.g[0]-m.g[1],W=d>0?1:d<0?0:.5,n=Math.abs(d),G=Math.min(2.5,n<=1?1:n===2?1.5:1.75+(n-3)/8),dl=32*G*(W-E);
+    a.ps.forEach(p=>{R[p]=g(p)+dl;P[p]=(P[p]||0)+1});b.ps.forEach(p=>{R[p]=g(p)-dl;P[p]=(P[p]||0)+1})});
+  return {R,P}}
+const FAIRMIN=5;
 let SKILLC=null;function skillMap(){if(SKILLC&&SKILLC.n===S.hist.length)return SKILLC.R;const R={};stats(S.hist.filter(m=>!m.fr&&m.sides&&m.sides.length===2&&spOf(m)!=='mafia'&&spOf(m)!=='skru')).forEach(r=>R[r.p]=3+2*(r.W-r.L)/(r.P+4));SKILLC={n:S.hist.length,R};return R}
 function nightAward(sid){const H=S.hist.filter(m=>m.ses===sid&&!m.fr);if(H.length<3)return null;const st=stats(H).filter(r=>r.P);const w=st[0];if(!w||w.Pts<=0)return null;
   const R=skillMap(),pl=st.filter(r=>r.P>=2).map(r=>r.p),avg=pl.length?pl.reduce((a,p)=>a+(R[p]||3),0)/pl.length:3;
@@ -1297,10 +1348,11 @@ function seasonChamp(se){const nx=S.seasons[S.seasons.indexOf(se)+1];const H=S.h
 function renderSeasons(){const b=document.getElementById('seabox');if(!b||!S)return;ensureSeasons();const cs=curSeason();
   b.innerHTML=`<p class="out" style="margin-top:0">Seasons give everyone a fresh start. The season table ranks by <b>points per match</b>, and you need a third of the games of the most active player to qualify — so missing a night doesn’t sink you.</p>
    ${S.seasons.slice().reverse().map(x=>{const c=seasonChamp(x);return `<div class="rq"><span><b>${esc(x.name)}${x.id===cs.id?' · now':''}</b><small>from ${esc(fmtD(x.from))}${c?` · ${x.id===cs.id?'leading':'champion'}: ${esc(c.p)} (${c.ppm.toFixed(2)} per match)`:''}</small></span></div>`}).join('')}
-   ${isAdmin()?`<button class="pri" data-season="new" style="width:100%;margin-top:8px">${S.seaArm?'Tap again to start '+'Season '+(S.seasons.length+1):'🏁 Start Season '+(S.seasons.length+1)+' from tonight'}</button>`:''}`}
+   ${(()=>{if(!['fifa','padel'].includes(CG()))return '';const L=lgState();if(L.G.length<2)return '';return L.level?`<div class="lvl ok"><b>⚖️ Level ground ✓</b><small>${esc(cs.name)} can close — everyone’s season has been about equally hard.</small></div>`:`<div class="lvl"><b>⚖️ ${esc(cs.name)} can’t close yet</b><small>The ground isn’t level: ${esc(L.easy)} has had the easiest season, ${esc(L.hard)} the hardest. Follow the suggested matches on Play to even it out.</small></div>`})()}
+   ${isAdmin()?(()=>{const lvl=!['fifa','padel'].includes(CG())||lgState().level,n=S.seasons.length+1,a=S.seaArm||0;return `<button class="pri" data-season="new" style="width:100%;margin-top:8px">${!a?(lvl?'🏁 Start Season '+n+' from tonight':'🔒 Close '+esc(cs.name)+' anyway'):lvl||a===2?'Tap again to start Season '+n:'⚠️ Ground not level — tap again to close anyway'}</button>`})():''}`}
 
 // ---- what's new: shown once per version, personal, shareable with the group
-const APP_VER='2.0',WN=[['🏆','Seasons','A fresh table every season, ranked by points per match — missing a night won’t sink you.'],['🗓️','Fair round countdown','The app plans tonight so everyone partners everyone. Skip a suggestion and it re-plans and tells you how many are left.'],['🏅','Man of the night','Gold, silver or bronze depending on how tough the night was — plus a medal table.'],['📈','Who did they play?','See who had the toughest and easiest opponents.'],['⚖️','Fairer draws','Partners rotate, weaker-history players get the stronger club, redraws really change things.'],['🃏','La3abni Estimation','Live — round by round on paper, or final scores from another app.']];
+const APP_VER='2.1',WN=[['⚖️','Level ground','Whoever had the easiest season gets the harder matches, and the other way round. A meter on Play counts down to a level season — skip a suggestion and it tells you straight away.'],['🎯','Fairer points','Smaller bonuses for weak clubs (2★ ×1.6, was ×4), rating gaps (max ×1.5) and going solo (×1.2). Upsets still pay more, but one lucky club can’t run away with the table. The whole table is recalculated — the order hardly moves, the gaps shrink.'],['🧑‍🤝‍🧑','Part-timers catch up','Come less often? When you’re here you play more, against the people you’ve met least this season.'],['🔒','Seasons close fair','A season can only close once the ground is level for everyone who still plays.'],['📈','How hard was each season?','Stats now counts opponents and partners together — opponents alone were misleading.'],['🏆','Fair rating (optional)','A table view that judges every result by partner, opponents and clubs, like the FIFA ranking.']];
 function whatsNew(force){if(!S||(!force&&(LS('hd_ver')===APP_VER||!LS('hd_guide'))))return;const sh=document.getElementById('wnsheet');if(!sh)return;const nm=myPlayer()||(ME&&ME.name&&ME.name.split(' ')[0])||'';
   sh.hidden=false;sh.innerHTML=`<div class="box"><div class="wnh"><span class="wnv">NEW · ${APP_VER}</span><h2>What’s new in La3abni</h2><p class="out">${nm?`Hi ${esc(nm)} 👋 — `:''}here’s what changed for ${esc(S.lname||'your league')}.</p></div>
     <ul class="wnl">${WN.map(([e,t,d])=>`<li><b>${e} ${t}</b><small>${d}</small></li>`).join('')}</ul>
@@ -1425,7 +1477,7 @@ function render(){bindS();setTimeout(()=>{regPing();regWatch();watchReq();whatsN
   <div class="tabs" role="tablist"><button data-mode="random" class="${md==='random'?'on':''}">🎲 Random</button><button data-mode="custom" class="${md==='custom'?'on':''}">✍️ Custom</button></div></div>
   <div class="tabs" style="margin:-4px 0 10px">${(PADEL()?['2v2','1v1']:['2v2','2v1','1v1']).map(f=>`<button data-fmt="${f}" class="${(S.fmt||'2v2')===f?'on':''}">${f.replace('v',' vs ')}</button>`).join('')}</div>
   <div class="tabs" style="margin:0 0 10px"><button id="frT" class="${S.friendly?'':'on'}" data-fr="0">🏆 Counts</button><button id="frF" class="${S.friendly?'on':''}" data-fr="1">🤝 Friendly (doesn’t count)</button></div>
-  ${md==='random'?`<p class="out">${{'2v2':'Four players get drawn into two pairs','2v1':'Three players get drawn: a pair against a solo player (solo gets ×1.5 points, the pair ×0.75)','1v1':'Two players get drawn, one against one'}[S.fmt||'2v2']}${PADEL()?'. 🎾 Then score it point by point.':', each side with a random team.'} Whoever has played least goes next.</p>
+  ${md==='random'?`<p class="out">${{'2v2':'Four players get drawn into two pairs','2v1':'Three players get drawn: a pair against a solo player (solo gets ×1.2 points, the pair ×0.9)','1v1':'Two players get drawn, one against one'}[S.fmt||'2v2']}${PADEL()?'. 🎾 Then score it point by point.':', each side with a random team.'} Whoever has played least goes next.</p>
   <p class="out" style="margin-bottom:6px">Choose who plays (optional) — pick up to ${need()}, the rest are filled automatically:</p>
   <div class="plist">${ON().map(p=>`<button class="pk ${(S.pick||[]).includes(p)?'on':''}" data-pick="${esc(p)}">${esc(p)}</button>`).join('')}</div>
   ${planCard()}<div class="acts"><button class="pri" id="go">${S.friendly?"Draw friendly":"Draw match "+(curNight().length+1)}</button>${(S.pick||[]).length?'<button id="pclr">Clear picks</button>':''}</div>`:customForm()}<p class="out" id="msg"></p></div>`;
@@ -1439,14 +1491,18 @@ function render(){bindS();setTimeout(()=>{regPing();regWatch();watchReq();whatsN
     const g0=document.getElementById('g0'),g1=document.getElementById('g1');if(g0&&g1&&g0.value!==''&&g1.value!=='')document.getElementById('early').hidden=!(R4()&&Math.abs(g0.value-g1.value)===4)}
   const lead=st[0]&&st[0].Pts>0?st[0].p:null;
   const ppm=r=>r.P?r.Pts/r.P:0;
-  let view=S.rank==='ppm'?st.slice().sort((a,b)=>ppm(b)-ppm(a)||b.Pts-a.Pts):st;const QMIN=Math.max(3,Math.ceil(Math.max(0,...st.map(r=>r.P))/3));
+  const FAIR=S.rank==='fair'&&['fifa','padel'].includes(CG()),FM=FAIR?fairMap(viewHist().filter(counted)):null,fr=p=>FM&&FM.R[p]!=null?FM.R[p]:1000;
+  let view=FAIR?st.slice().sort((a,b)=>fr(b.p)-fr(a.p)):S.rank==='ppm'?st.slice().sort((a,b)=>ppm(b)-ppm(a)||b.Pts-a.Pts):st;const QMIN=Math.max(3,Math.ceil(Math.max(0,...st.map(r=>r.P))/3));
+  if(FAIR){const q=view.filter(r=>r.P>=FAIRMIN),nq=view.filter(r=>r.P<FAIRMIN&&r.P);view=q.concat(nq);nq.forEach(r=>r.nq=FAIRMIN-r.P)}else
   if(S.rank==='ppm'&&TVW()==='all'){const q=view.filter(r=>r.P>=QMIN),nq=view.filter(r=>r.P<QMIN&&r.P);view=q.concat(nq);nq.forEach(r=>r.nq=QMIN-r.P)}
   document.getElementById('rk1').className=S.rank==='ppm'?'':'on';document.getElementById('rk2').className=S.rank==='ppm'?'on':'';
+  {const r3=document.getElementById('rk3');r3.hidden=!['fifa','padel'].includes(CG());if(S.rank==='fair'&&!r3.hidden){r3.className='on';document.getElementById('rk1').className=''}else r3.className='';document.getElementById('fairnote').hidden=!FAIR;document.getElementById('tbLast').textContent=FAIR?'Rating':'Pts/M';document.getElementById('tbAllLast').textContent=FAIR?'Rating':'Pts/M'}
   if(!viewHist().length&&TVW()!=='all'){document.getElementById('tb').innerHTML='<tr><td colspan="8"><small>No matches in this night yet. Your other matches are safe — tap another night above, or move matches here from “All matches” below.</small></td></tr>'}else
-  document.getElementById('tb').innerHTML=(view.some(r=>r.P)?view.filter(r=>r.P):view).map(r=>`<tr class="${r.p===lead?'lead':''} ${r.nq?'nq':''}"><td><button class="nm" data-prof="${esc(r.p)}">${esc(r.p)}</button>${r.nq?`<small class="nqs">${r.nq} more game${r.nq>1?'s':''} to qualify</small>`:''}</td><td>${r.P}</td><td>${r.W}</td><td>${r.D}</td><td>${r.L}</td><td>${r.GD>0?'+':''}${r.GD}</td><td class="pts">${+r.Pts.toFixed(1)}</td><td>${r.P?(+ppm(r).toFixed(2)):'–'}</td></tr>`).join('');
+  document.getElementById('tb').innerHTML=(view.some(r=>r.P)?view.filter(r=>r.P):view).map(r=>`<tr class="${r.p===(FAIR?(view.find(x=>x.P&&!x.nq)||{}).p:lead)?'lead':''} ${r.nq?'nq':''}"><td><button class="nm" data-prof="${esc(r.p)}">${esc(r.p)}</button>${r.nq?`<small class="nqs">${r.nq} more game${r.nq>1?'s':''} to qualify</small>`:''}</td><td>${r.P}</td><td>${r.W}</td><td>${r.D}</td><td>${r.L}</td><td>${r.GD>0?'+':''}${r.GD}</td><td class="pts">${+r.Pts.toFixed(1)}</td><td>${FAIR?`<b>${Math.round(fr(r.p))}</b>`:r.P?(+ppm(r).toFixed(2)):'–'}</td></tr>`).join('');
   const all=stats(S.hist.filter(counted)),nn={};S.hist.filter(counted).forEach(m=>m.sides.forEach(sd=>sd.ps.forEach(p=>{(nn[p]=nn[p]||new Set()).add(m.ses)})));
-  const allv=S.rank==='ppm'?all.slice().sort((a,b)=>ppm(b)-ppm(a)||b.Pts-a.Pts):all,lA=all[0]&&all[0].Pts>0?all[0].p:null;
-  document.getElementById('tbAll').innerHTML=allv.filter(r=>r.P).map(r=>`<tr class="${r.p===lA?'lead':''}"><td><button class="nm" data-prof="${esc(r.p)}">${esc(r.p)}</button></td><td>${nn[r.p]?nn[r.p].size:0}</td><td>${r.P}</td><td>${r.W}</td><td>${r.D}</td><td>${r.L}</td><td>${r.GD>0?'+':''}${r.GD}</td><td class="pts">${+r.Pts.toFixed(1)}</td><td>${+ppm(r).toFixed(2)}</td></tr>`).join('')||'<tr><td colspan="9"><small>No matches yet.</small></td></tr>';
+  const FMA=FAIR?fairMap(S.hist.filter(counted)):null,fa=p=>FMA&&FMA.R[p]!=null?FMA.R[p]:1000;
+  const allv=FAIR?all.slice().sort((a,b)=>fa(b.p)-fa(a.p)):S.rank==='ppm'?all.slice().sort((a,b)=>ppm(b)-ppm(a)||b.Pts-a.Pts):all,lA=all[0]&&all[0].Pts>0?all[0].p:null;
+  document.getElementById('tbAll').innerHTML=allv.filter(r=>r.P).map(r=>`<tr class="${r.p===(FAIR?(allv[0]||{}).p:lA)?'lead':''}"><td><button class="nm" data-prof="${esc(r.p)}">${esc(r.p)}</button></td><td>${nn[r.p]?nn[r.p].size:0}</td><td>${r.P}</td><td>${r.W}</td><td>${r.D}</td><td>${r.L}</td><td>${r.GD>0?'+':''}${r.GD}</td><td class="pts">${+r.Pts.toFixed(1)}</td><td>${FAIR?`<b>${Math.round(fa(r.p))}</b>`:+ppm(r).toFixed(2)}</td></tr>`).join('')||'<tr><td colspan="9"><small>No matches yet.</small></td></tr>';
   document.getElementById('nwin').innerHTML=S.sessions.length?'<p class="out">Winner of each night: '+S.sessions.map(x=>{const w=stats(S.hist.filter(m=>m.ses===x.id&&counted(m)))[0];return esc(x.name)+' — '+(w&&w.Pts>0?'<b>'+esc(w.p)+'</b> ('+(+w.Pts.toFixed(1))+')':'—')}).join(' · ')+'</p>':'';
   const sOrd={};S.sessions.forEach((x,k)=>sOrd[x.id]=k);
   const vh=S.hist.map((m,i)=>[m,i]).filter(([m])=>inV(m)).sort((a,b)=>(sOrd[a[0].ses]??-1)-(sOrd[b[0].ses]??-1)||((a[0].at&&b[0].at)?a[0].at-b[0].at:a[1]-b[1]));let lastS=null;
@@ -1734,7 +1790,7 @@ document.addEventListener('click',e=>{const t=e.target;
   {const ro=t.closest&&t.closest('[data-ropen]');if(ro&&isOwner()){const c=ro.dataset.ropen;if(!LEAGUES.some(l=>l.code===c))setOVR(OVR().concat(c));if(UNSUB)UNSUB();UNSUB=null;flash('Opening '+c+'…');connect(c,LEAGUES.some(l=>l.code===c)?'open':'join');go('home');return}}
   if(false){const c=t.dataset.ropen;if(UNSUB)UNSUB();UNSUB=null;flash('Opening '+c+'…');connect(c,LEAGUES.some(l=>l.code===c)?'open':'join');go('home');return}
   if(t.dataset.otool&&isOwner()){if(t.dataset.otool==='backup')ownerBackup();else ownerClean();return}
-  if(t.dataset.season==='new'&&isAdmin()){if(!S.seaArm){S.seaArm=1;render();setTimeout(()=>{S.seaArm=0;render()},4000);return}S.seaArm=0;ensureSeasons();const n=S.seasons.length+1,d=gameDay(Date.now());
+  if(t.dataset.season==='new'&&isAdmin()){const lvl=!['fifa','padel'].includes(CG())||lgState().level,need=lvl?1:2;if((S.seaArm||0)<need){S.seaArm=(S.seaArm||0)+1;render();clearTimeout(window.SEAT);window.SEAT=setTimeout(()=>{S.seaArm=0;render()},5000);return}S.seaArm=0;ensureSeasons();const n=S.seasons.length+1,d=gameDay(Date.now());
     if(S.seasons.some(x=>x.from===d)){flash('A season already starts tonight');return}S.seasons.push({id:'s'+Date.now().toString(36),name:'Season '+n,from:d});setTVS('cur');save();render();flash('🏁 Season '+n+' has started — fresh table for everyone!');say('Season '+n+' starts now. Good luck everyone!');return}
   {const wb=t.closest&&t.closest('[data-wn]');if(wb){if(wb.dataset.wn==='ok'){LS('hd_ver',APP_VER);document.getElementById('wnsheet').hidden=true}else{const txt='🎮 La3abni '+APP_VER+' is out!\n\n'+WN.map(([e,t,d])=>e+' '+t+' — '+d).join('\n')+'\n\nOpen: https://magohar.github.io/la3abni';
     if(navigator.share)navigator.share({title:'La3abni '+APP_VER,text:txt}).catch(()=>{});else{try{navigator.clipboard.writeText(txt);flash('Copied — paste it in the group')}catch(e){}}}return}}
