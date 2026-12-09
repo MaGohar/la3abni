@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="disabled-adaptations" content="watch">
+<meta name="theme-color" content="#000000">
+<title>La3abni ⌚</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:#fff;font-family:-apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{padding:6px 6px 18px;font-size:15px;line-height:1.25}
+h1{font-size:13px;color:#ffc93c;margin:0 0 6px;font-weight:700;letter-spacing:.2px}
+h2{font-size:12px;color:#9aa0b4;text-transform:uppercase;letter-spacing:.6px;margin:12px 0 4px;font-weight:700}
+.card{background:#1a1830;border-radius:12px;padding:8px 9px;margin:4px 0}
+.live{border:1.5px solid #ffc93c}
+.side{font-weight:700;font-size:16px}
+.club{font-size:12px;color:#9aa0b4}
+.vs{font-size:11px;color:#ffc93c;margin:3px 0;font-weight:800}
+.row{display:flex;justify-content:space-between;gap:6px;padding:3px 0;border-bottom:1px solid #26233f}
+.row:last-child{border-bottom:0}
+.row b{font-weight:700}
+.row .n{color:#9aa0b4;font-size:12px}
+.nq{opacity:.45}
+.pos{color:#ffc93c;width:16px;display:inline-block}
+.muted{color:#9aa0b4;font-size:12px}
+.crown{color:#ffc93c;font-weight:700}
+input{width:100%;font-size:17px;padding:8px;border-radius:10px;border:1px solid #444;background:#111;color:#fff;text-transform:uppercase}
+button{width:100%;margin-top:6px;font-size:16px;padding:9px;border:0;border-radius:10px;background:#ffc93c;color:#000;font-weight:800}
+a{color:#ffc93c}
+.sc{text-align:center}.sets{font-size:13px;color:#9aa0b4;min-height:16px}.gms{font-size:15px;font-weight:800;margin:2px 0}.ptl{font-size:24px;font-weight:900;color:#ffc93c;margin:4px 0 6px}
+.pb{display:block;width:100%;min-height:58px;margin:5px 0;font-size:16px;line-height:1.15;border-radius:14px;background:#2b2850;color:#fff;font-weight:800;padding:6px}
+.pb.a{background:#1f4f8f}.pb.b{background:#8f2f3a}.pb:active{opacity:.7}.pb small{display:block;font-size:12px;font-weight:600;opacity:.85}
+.mini{display:flex;gap:6px}.mini button{background:#333;color:#fff;font-size:13px;padding:7px;font-weight:700}.gold{background:#ffc93c;color:#000}
+.err{color:#ff7a7a;font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<noscript><p>Open this link from Messages on your Apple Watch, or on your phone.</p></noscript>
+<div id="app"><p class="muted">Loading…</p></div>
+<script>
+// La3abni on Apple Watch — reads only the small summary the app saves (s.wv), the live matches and the league name.
+// No service worker, no web fonts, no Firebase SDK: the watch browser doesn't support them.
+var PROJECT='hat-el-dera3',KEY='AIzaSyDt2XvxRipMYDJ_WPGymEDByaJ8xxOlF4M';
+var app=document.getElementById('app');
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function code(){var m=location.search.match(/[?&]l=([^&]+)/);var c=m?decodeURIComponent(m[1]):'';try{if(c)localStorage.setItem('la3_watch',c);else c=localStorage.getItem('la3_watch')||''}catch(e){}return c.trim().toUpperCase()}
+function dv(v){if(!v)return null;if('stringValue' in v)return v.stringValue;if('integerValue' in v)return +v.integerValue;if('doubleValue' in v)return v.doubleValue;if('booleanValue' in v)return v.booleanValue;if('nullValue' in v)return null;
+  if('mapValue' in v){var o={},f=v.mapValue.fields||{};for(var k in f)o[k]=dv(f[k]);return o}if('arrayValue' in v)return (v.arrayValue.values||[]).map(dv);if('timestampValue' in v)return v.timestampValue;return null}
+function stars(s){s=+s||0;var o='';for(var i=1;i<=Math.floor(s);i++)o+='★';return o+(s%1?'½':'')}
+function ago(t){var m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'}
+function ask(msg){app.innerHTML='<h1>La3abni ⌚</h1>'+(msg?'<p class="muted">'+esc(msg)+'</p>':'')+'<p class="muted">League code</p><input id="c" autocapitalize="characters" autocomplete="off"><button id="go">Open</button>';
+  document.getElementById('go').onclick=function(){var c=document.getElementById('c').value.trim();if(c)location.search='?l='+encodeURIComponent(c)}}
+function render(s){
+  var w=s.wv||{},h='<h1>🏆 '+esc(s.lname||'La3abni')+'</h1>'+padelCard(s),lv=w.lv&&w.lv.length?w.lv.filter(function(m){return m.sp!=='padel'}):null;if(lv&&!lv.length)lv=null;
+  if(lv){h+='<h2>Playing now</h2>';lv.forEach(function(m){h+='<div class="card live">'+m.s.map(function(sd,i){return (i?'<div class="vs">VS</div>':'')+'<div class="side">'+esc(sd.ps.join(' & '))+'</div>'+(sd.t?'<div class="club">'+esc(sd.t)+' '+stars(sd.st)+'</div>':'')}).join('')+'</div>'})}
+  if(w.nx&&w.nx.m){h+='<h2>Up next</h2><div class="card"><div class="side">'+esc(w.nx.m[0])+'</div><div class="vs">VS</div><div class="side">'+esc(w.nx.m[1])+'</div><div class="muted" style="margin-top:4px">'+w.nx.left+' left in the fair round'+(w.nx.lvl===0?' · ⚖️ level':w.nx.lvl>0?' · ⚖️ '+w.nx.lvl+' to level':'')+'</div></div>'}
+  if(w.tn&&w.tn.length){h+='<h2>Tonight · '+w.ng+' game'+(w.ng==1?'':'s')+'</h2><div class="card">'+(w.nb?'<div class="crown">👑 '+esc(w.nb)+'</div>':'')+w.tn.map(function(r){return '<div class="row"><b>'+esc(r.p)+'</b><span>'+r.m+' <span class="n">/m · '+r.n+'</span></span></div>'}).join('')+'</div>'}
+  if(w.tb&&w.tb.length){h+='<h2>'+esc(w.se||'Season')+' · pts/match</h2><div class="card">'+w.tb.map(function(r,i){return '<div class="row'+(r.q?'':' nq')+'"><span><span class="pos">'+(r.q?(i+1):'–')+'</span><b>'+esc(r.p)+'</b></span><span>'+r.m+' <span class="n">· '+r.n+'</span></span></div>'}).join('')+'</div>'}
+  if(!w.at)h+='<p class="muted">Open La3abni on a phone once to update the watch view.</p>';
+  h+='<p class="muted" style="margin-top:10px">Updated '+(w.at?ago(w.at):'—')+' · <a href="#" id="sw">Change league</a></p>';
+  app.innerHTML=h;document.getElementById('sw').onclick=function(e){e.preventDefault();try{localStorage.removeItem('la3_watch')}catch(x){}location.search=''}}
+// ---- 🎾 padel scoring (same rules as the app: replay the list of point winners) ----
+var PCFG0={sets:4,mode:'fixed',games:6,deuce:'ask',gn:3},LAST=null,PEND=0,ERR='',PID=null;
+function padelState(log,c){var sets=[],sw=[0,0],g=[0,0],p=[0,0],lv=0,tb=false,done=false,gold=false,need=c.mode==='best'?Math.ceil(c.sets/2):0;
+  function goldenNow(){return !tb&&p[0]===p[1]&&p[0]>=3&&(c.deuce==='golden'||(c.deuce==='goldenAfter'&&lv>c.gn)||(c.deuce==='ask'&&gold))}
+  function endSet(w){sets.push(g);sw[w]++;g=[0,0];p=[0,0];tb=false;lv=0;gold=false;if(c.mode==='best'?sw[w]>=need:sets.length>=c.sets)done=true}
+  function gameTo(w){g=[g[0],g[1]];g[w]++;p=[0,0];lv=0;gold=false;if(g[w]>=c.games&&g[w]-g[1-w]>=2)endSet(w);else if(g[0]===c.games&&g[1]===c.games)tb=true}
+  for(var i=0;i<log.length;i++){var w=log[i];if(done)break;if(w==='g'){gold=true;continue}
+    if(tb){p=[p[0],p[1]];p[w]++;if(p[w]>=7&&p[w]-p[1-w]>=2){g=[g[0],g[1]];g[w]++;endSet(w)}continue}
+    if(goldenNow()){gameTo(w);continue}
+    p=[p[0],p[1]];p[w]++;if(p[w]>=4&&p[w]-p[1-w]>=2){gameTo(w);continue}if(p[0]===p[1]&&p[0]>=3)lv++}
+  return{sets:sets,g:g,p:p,tb:tb,lv:lv,done:done,golden:goldenNow(),ask:c.deuce==='ask'&&!tb&&!done&&p[0]===p[1]&&p[0]>=3&&!gold}}
+function ptLabel(st){if(st.tb)return st.p[0]+' – '+st.p[1]+'<div class="muted">tie-break</div>';var P=['0','15','30','40'],a=st.p[0],b=st.p[1];
+  if(a>=3&&b>=3){if(a===b)return st.golden?'⚡ Golden point':'Deuce';return 'Adv '+(a>b?'A':'B')}return P[Math.min(a,3)]+' – '+P[Math.min(b,3)]}
+function ev(v){if(v===null||v===undefined)return{nullValue:null};if(typeof v==='number')return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};if(typeof v==='boolean')return{booleanValue:v};if(typeof v==='string')return{stringValue:v};
+  if(Array.isArray(v))return{arrayValue:{values:v.map(ev)}};var f={};for(var k in v)f[k]=ev(v[k]);return{mapValue:{fields:f}}}
+function padelLives(s){var L=s.lives||{},o=[];for(var id in L){var c=L[id];if(c&&c.sp==='padel'&&c.sides&&/^[A-Za-z_][A-Za-z0-9_]*$/.test(id))o.push({id:id,c:c})}return o}
+function sendPd(id,pd,undo){PEND++;ERR='';var u='https://firestore.googleapis.com/v1/projects/'+PROJECT+'/databases/(default)/documents/rooms/'+encodeURIComponent(C)+'?key='+KEY+'&updateMask.fieldPaths=s.lives.'+id+'.pd&currentDocument.exists=true';
+  var body={fields:{s:{mapValue:{fields:{lives:{mapValue:{fields:{}}}}}}}};body.fields.s.mapValue.fields.lives.mapValue.fields[id]={mapValue:{fields:{pd:ev(pd)}}};
+  var x=new XMLHttpRequest();x.open('PATCH',u);x.setRequestHeader('Content-Type','application/json');x.timeout=15000;
+  x.onload=function(){PEND--;if(x.status!==200){ERR=x.status===403?'Not saved — the watch rule isn’t set up in Firebase yet.':'Not saved ('+x.status+') — tap again.';undo()}draw()};
+  x.onerror=x.ontimeout=function(){PEND--;ERR='No connection — point not saved.';undo();draw()};x.send(JSON.stringify(body))}
+function tap(v){var L=padelLives(LAST),m=null;L.forEach(function(o){if(o.id===PID)m=o});if(!m)return;var c=m.c,pd=c.pd||(c.pd={log:[]});if(!pd.log)pd.log=[];if(pd.manual)return;
+  var cfg=Object.assign({},PCFG0,LAST.pcfg||{});if(v!=='u'&&padelState(pd.log,cfg).done)return;
+  var before=pd.log.slice();if(v==='u'){if(!pd.log.length)return;pd.log.pop()}else pd.log.push(v);
+  try{if(navigator.vibrate)navigator.vibrate(30)}catch(e){}draw();sendPd(m.id,pd,function(){pd.log=before})}
+function padelCard(s){var L=padelLives(s);if(!L.length)return '';if(!PID||!L.some(function(o){return o.id===PID}))PID=L[0].id;
+  var m=L.filter(function(o){return o.id===PID})[0],c=m.c,pd=c.pd||{log:[]},cfg=Object.assign({},PCFG0,s.pcfg||{}),st=padelState(pd.log||[],cfg),A=c.sides[0].ps.join(' & '),B=c.sides[1].ps.join(' & ');
+  var h='<h2>🎾 Padel'+(L.length>1?' · <a href="#" id="nxp">switch</a>':'')+'</h2><div class="card sc">';
+  h+='<div class="sets">'+st.sets.map(function(x){return x[0]+'–'+x[1]}).join('  ')+'</div>';
+  if(pd.manual){h+='<p class="muted">Sets were typed in by hand on a phone.</p></div>';return h}
+  if(st.done){h+='<div class="ptl">🏁 Match over</div><p class="muted">Save the result on a phone.</p><div class="mini"><button data-t="u">↩︎ Undo</button></div></div>';return h}
+  h+='<div class="gms">Games '+st.g[0]+' – '+st.g[1]+'</div><div class="ptl">'+ptLabel(st)+'</div>';
+  h+='<button class="pb a" data-t="0">'+esc(A)+'<small>A · won the point</small></button><button class="pb b" data-t="1">'+esc(B)+'<small>B · won the point</small></button>';
+  h+='<div class="mini"><button data-t="u">↩︎ Undo</button>'+(st.ask?'<button class="gold" data-t="g">⚡ Golden</button>':'')+'</div>'+(ERR?'<div class="err">'+esc(ERR)+'</div>':'')+(PEND?'<div class="muted">saving…</div>':'')+'</div>';return h}
+function draw(){if(LAST)render(LAST)}
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-t]'):null;if(t){e.preventDefault();var v=t.getAttribute('data-t');tap(v==='0'?0:v==='1'?1:v);return}
+  if(e.target.id==='nxp'){e.preventDefault();var L=padelLives(LAST),i=0;L.forEach(function(o,j){if(o.id===PID)i=j});PID=L[(i+1)%L.length].id;draw()}});
+var C=code(),T=null;
+function load(){if(!C){ask();return}
+  var u='https://firestore.googleapis.com/v1/projects/'+PROJECT+'/databases/(default)/documents/rooms/'+encodeURIComponent(C)+'?key='+KEY+'&mask.fieldPaths=s.wv&mask.fieldPaths=s.lives&mask.fieldPaths=s.lname&mask.fieldPaths=s.pcfg';
+  var x=new XMLHttpRequest();x.open('GET',u);x.timeout=15000;
+  x.onload=function(){if(x.status===404){ask('No league with code '+C+'.');return}if(x.status!==200){if(!T)app.innerHTML='<p class="muted">Couldn’t load ('+x.status+'). Retrying…</p>';return}
+    if(PEND)return;try{var d=JSON.parse(x.responseText),s=dv({mapValue:{fields:d.fields||{}}}).s||{};LAST=s;render(s)}catch(e){app.innerHTML='<p class="muted">Couldn’t read the league.</p>'}};
+  x.onerror=x.ontimeout=function(){if(!T)app.innerHTML='<p class="muted">No connection. Retrying…</p>'};x.send()}
+load();T=setInterval(function(){if(!document.hidden&&!PEND)load()},5000);
+</script>
+</body>
+</html>
