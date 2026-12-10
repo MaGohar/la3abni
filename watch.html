@@ -33,6 +33,7 @@ a{color:#ffc93c}
 .pb.a{background:#1f4f8f}.pb.b{background:#8f2f3a}.pb:active{opacity:.7}.pb small{display:block;font-size:12px;font-weight:600;opacity:.85}
 .mini{display:flex;gap:6px}.mini button{background:#333;color:#fff;font-size:13px;padding:7px;font-weight:700}.gold{background:#ffc93c;color:#000}
 .err{color:#ff7a7a;font-size:12px;text-align:center}
+.srv{background:#2a2410;border:1px solid #6b5a1c;border-radius:10px;padding:5px;margin:2px 0 4px;font-size:14px}.sp{display:inline-block;width:auto;margin:3px;padding:6px 9px;font-size:14px;background:#ffc93c;color:#000}
 </style>
 </head>
 <body>
@@ -71,6 +72,11 @@ function padelState(log,c){var sets=[],sw=[0,0],g=[0,0],p=[0,0],lv=0,tb=false,do
     if(goldenNow()){gameTo(w);continue}
     p=[p[0],p[1]];p[w]++;if(p[w]>=4&&p[w]-p[1-w]>=2){gameTo(w);continue}if(p[0]===p[1]&&p[0]>=3)lv++}
   return{sets:sets,g:g,p:p,tb:tb,lv:lv,done:done,golden:goldenNow(),ask:c.deuce==='ask'&&!tb&&!done&&p[0]===p[1]&&p[0]>=3&&!gold}}
+function serveInfo(st,sides,srv){if(!st||st.done)return null;var gi=st.sets.reduce(function(a,x){return a+x[0]+x[1]},0)+st.g[0]+st.g[1],n=st.p[0]+st.p[1],side,slot=gi;
+  if(st.tb){side=n===0?'right':(n%2?'left':'right');slot=gi+(n===0?0:Math.floor((n+1)/2))}else side=n%2?'left':'right';
+  var team=null,who=null,ask=null;if(srv&&srv.t!=null){team=(srv.t+slot)%2;var first=srv.p&&srv.p[team];
+    if(first){var other=(sides[team].ps||[]).filter(function(x){return x!==first})[0];who=Math.floor(slot/2)%2===0?first:(other||first)}else ask=team}
+  return{side:side,team:team,who:who,ask:ask,golden:st.golden&&!st.tb}}
 function ptLabel(st){if(st.tb)return st.p[0]+' – '+st.p[1]+'<div class="muted">tie-break</div>';var P=['0','15','30','40'],a=st.p[0],b=st.p[1];
   if(a>=3&&b>=3){if(a===b)return st.golden?'⚡ Golden point':'Deuce';return 'Adv '+(a>b?'A':'B')}return P[Math.min(a,3)]+' – '+P[Math.min(b,3)]}
 function ev(v){if(v===null||v===undefined)return{nullValue:null};if(typeof v==='number')return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};if(typeof v==='boolean')return{booleanValue:v};if(typeof v==='string')return{stringValue:v};
@@ -85,6 +91,8 @@ function tap(v){var L=padelLives(LAST),m=null;L.forEach(function(o){if(o.id===PI
   var cfg=Object.assign({},PCFG0,LAST.pcfg||{});if(v!=='u'&&padelState(pd.log,cfg).done)return;
   var before=pd.log.slice();if(v==='u'){if(!pd.log.length)return;pd.log.pop()}else pd.log.push(v);
   try{if(navigator.vibrate)navigator.vibrate(30)}catch(e){}draw();sendPd(m.id,pd,function(){pd.log=before})}
+function pickSrv(v){var L=padelLives(LAST),m=null;L.forEach(function(o){if(o.id===PID)m=o});if(!m)return;var pd=m.c.pd||(m.c.pd={log:[]}),i=v.indexOf('|'),t=+v.slice(0,i),n=v.slice(i+1);
+  var before=pd.srv?JSON.parse(JSON.stringify(pd.srv)):null;if(!pd.srv)pd.srv={t:t,p:[null,null]};pd.srv.p[t]=n;draw();sendPd(m.id,pd,function(){if(before)pd.srv=before;else delete pd.srv})}
 function padelCard(s){var L=padelLives(s);if(!L.length)return '';if(!PID||!L.some(function(o){return o.id===PID}))PID=L[0].id;
   var m=L.filter(function(o){return o.id===PID})[0],c=m.c,pd=c.pd||{log:[]},cfg=Object.assign({},PCFG0,s.pcfg||{}),st=padelState(pd.log||[],cfg),A=c.sides[0].ps.join(' & '),B=c.sides[1].ps.join(' & ');
   var h='<h2>🎾 Padel'+(L.length>1?' · <a href="#" id="nxp">switch</a>':'')+'</h2><div class="card sc">';
@@ -92,10 +100,15 @@ function padelCard(s){var L=padelLives(s);if(!L.length)return '';if(!PID||!L.som
   if(pd.manual){h+='<p class="muted">Sets were typed in by hand on a phone.</p></div>';return h}
   if(st.done){h+='<div class="ptl">🏁 Match over</div><p class="muted">Save the result on a phone.</p><div class="mini"><button data-t="u">↩︎ Undo</button></div></div>';return h}
   h+='<div class="gms">Games '+st.g[0]+' – '+st.g[1]+'</div><div class="ptl">'+ptLabel(st)+'</div>';
+  var sv=serveInfo(st,c.sides,pd.srv),SD=sv&&sv.side==='right'?'RIGHT ↗':'LEFT ↖';
+  if(sv){if(!pd.srv){h+='<div class="srv"><b>Who serves first?</b>'+c.sides.map(function(sd,t){return sd.ps.map(function(n){return '<button class="sp" data-s="'+t+'|'+esc(n)+'">'+esc(n)+'</button>'}).join('')}).join('')+'<div class="muted">from the '+SD+'</div></div>'}
+    else if(sv.ask!=null){h+='<div class="srv"><b>Who serves for '+'AB'[sv.ask]+'?</b>'+c.sides[sv.ask].ps.map(function(n){return '<button class="sp" data-s="'+sv.ask+'|'+esc(n)+'">'+esc(n)+'</button>'}).join('')+'</div>'}
+    else h+='<div class="srv">🎾 <b>'+esc(sv.who)+'</b><br>'+(sv.golden?'⚡ receivers choose':'serves '+SD)+'</div>'}
   h+='<button class="pb a" data-t="0">'+esc(A)+'<small>A · won the point</small></button><button class="pb b" data-t="1">'+esc(B)+'<small>B · won the point</small></button>';
   h+='<div class="mini"><button data-t="u">↩︎ Undo</button>'+(st.ask?'<button class="gold" data-t="g">⚡ Golden</button>':'')+'</div>'+(ERR?'<div class="err">'+esc(ERR)+'</div>':'')+(PEND?'<div class="muted">saving…</div>':'')+'</div>';return h}
 function draw(){if(LAST)render(LAST)}
-document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-t]'):null;if(t){e.preventDefault();var v=t.getAttribute('data-t');tap(v==='0'?0:v==='1'?1:v);return}
+document.addEventListener('click',function(e){var q=e.target.closest?e.target.closest('[data-s]'):null;if(q){e.preventDefault();pickSrv(q.getAttribute('data-s'));return}
+  var t=e.target.closest?e.target.closest('[data-t]'):null;if(t){e.preventDefault();var v=t.getAttribute('data-t');tap(v==='0'?0:v==='1'?1:v);return}
   if(e.target.id==='nxp'){e.preventDefault();var L=padelLives(LAST),i=0;L.forEach(function(o,j){if(o.id===PID)i=j});PID=L[(i+1)%L.length].id;draw()}});
 var C=code(),T=null;
 function load(){if(!C){ask();return}
