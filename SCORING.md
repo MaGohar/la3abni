@@ -4,6 +4,7 @@
 - **Backup before every big update.** The previous live version is saved as a GitHub branch (`backup-vX.Y`) before publishing.
 - **Points are never stored.** The app keeps only scores, players and clubs, and works points out each time. Switching the scoring system recalculates **every match**, including ones played after the change. Nothing needs re-entering.
 - **Admins can adjust every factor** in Settings → Rules & scoring → 🎯 Scoring settings: team bonus, rating gap, solo/pair, speed, night winner and the All-games table. Or they can pick a preset (Classic / Softer / Fair).
+- **Version numbers:** bigger updates go 2.7 → 2.8 and show the “What’s new” sheet; small fixes go 2.7 → 2.7.1 and update quietly. The current version is shown at the bottom of Home and Settings.
 - **Every change is logged in the app** (Settings → 📜 Versions & changes): who, when, what changed (old → new) and why. That page also lists every app version and what's pending.
 
 ## Scoring systems
