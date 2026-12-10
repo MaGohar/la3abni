@@ -4,7 +4,8 @@
 - **Backup before every big update.** The previous live version is saved as a GitHub branch (`backup-vX.Y`) before publishing.
 - **Points are never stored.** The app keeps only scores, players and clubs, and works points out each time. Switching the scoring system recalculates **every match**, including ones played after the change. Nothing needs re-entering.
 - **Admins can adjust every factor** in Settings → Rules & scoring → 🎯 Scoring settings: team bonus, rating gap, solo/pair, speed, night winner and the All-games table. Or they can pick a preset (Classic / Softer / Fair).
-- **Version numbers:** bigger updates go 2.7 → 2.8 and show the “What’s new” sheet; small fixes go 2.7 → 2.7.1 and update quietly. The current version is shown at the bottom of Home and Settings.
+- **Version numbers:** bigger updates go 2.6 → 2.7 and show the “What’s new” sheet (only what changed since you last looked); small fixes go 2.6 → 2.6.1 and update quietly. The current version is shown at the bottom of Home and Settings.
+- **Renumbered on 11 Dec 2026** so fixes count as small versions: old 2.5 (Win%) = **2.4.1**, old 2.6 (clean-up) = **2.4.2**, old 2.7 (simpler screens) = **2.5**. The next release is **2.6** (visitors + live-match fixes).
 - **Every change is logged in the app** (Settings → 📜 Versions & changes): who, when, what changed (old → new) and why. That page also lists every app version and what's pending.
 
 ## Scoring systems
@@ -74,6 +75,8 @@ Night winners:
 ## Backups
 - `backup-v2.0`: before seasons fairness work and softer points
 - `backup-v2.1`: before 2.2 (Fair scoring, night winner, All-games scale)
+- `backup-v2.2`, `backup-v2.3`, `backup-v2.4`: the versions with those numbers
+- `backup-v2.5` = what is now called 2.4.1 · `backup-v2.6` = 2.4.2 · `backup-v2.7` = 2.5 (branch names kept from before the renumbering)
 
 ## Pending (also shown in the app)
 - 🇪🇬 Egyptian games for going public: Tawla, Domino, Konkan, Basra, Trix, billiards, ping-pong, Ludo
