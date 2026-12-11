@@ -77,6 +77,8 @@ Night winners:
 - `backup-v2.1`: before 2.2 (Fair scoring, night winner, All-games scale)
 - `backup-v2.2`, `backup-v2.3`, `backup-v2.4`: the versions with those numbers
 - `backup-v2.5` = what is now called 2.4.1 · `backup-v2.6` = 2.4.2 · `backup-v2.7` = 2.5 (branch names kept from before the renumbering)
+- `backup-v2.6-new` = the new 2.6 (visitors + live-match fixes), saved before 2.7
+- `backup-v2.7-new` = 2.7 (personal card, poll, badges…), saved before 2.7.1
 
 ## Pending (also shown in the app)
 - 🇪🇬 Egyptian games for going public: Tawla, Domino, Konkan, Basra, Trix, billiards, ping-pong, Ludo
