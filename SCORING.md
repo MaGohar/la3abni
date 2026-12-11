@@ -43,6 +43,15 @@ Night winners:
 | Night 3 | Tayeb | Tayeb | Tayeb |
 | Night 4 | Joe | Marwan | Joe |
 
+## Estimation scoring (checked 11 Dec 2026)
+Checked round by round against a full 18-round online game (14 played rounds and 5 cancelled; every running total matched, final 157 / 139 / −44 / 65).
+- Made call: call + 10. Made 0 call: +10. Missed call: minus how far off. **Missed 0 call: minus the tricks taken** (was −10 − tricks).
+- **Dash: +33 / −33 in an under round** (was ±30), +25 / −25 in an over round.
+- Big calls (8+): make it → call²; **miss it → −(call² ÷ 2, rounded down)** (9 → −40, was −41). No caller bonus.
+- Caller, With and Risk: ±10 each (Risk = 10 for every 2 the calls are off 13). Only winner +10, only loser −10.
+- Two players call With → the round counts double.
+- **Cancelled round (redeal): the next round counts ×2 for every cancelled round in a row** (1 → ×2, 3 → ×6). New “Round cancelled — redeal” button.
+
 ## Loopholes found and how they were fixed
 
 | # | Loophole | Fix | Version |
