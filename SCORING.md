@@ -81,6 +81,14 @@ Checked round by round against a full 18-round online game (14 played rounds and
 - The qualifying minimum (a third of the busiest player's games) stays. Seasons only close once the ground is level, so part-timers get their matches first.
 - "First to X points" target mode stays total-based: a short-term race mode for when La3abni goes public. Our group uses points.
 
+## 2.9 (11 Dec 2026): fair all-time tables and a small club edge
+- **All-time tables, every game.** Ranked by fair points per match = (points + 5 × league average) ÷ (matches + 5). Everyone starts with 5 average games, so a few lucky games can't top the table and players with fewer games still rank. The real figure shows when you tap the cell. The season view keeps its "games to qualify" rule.
+- The shared all-time picture and the WhatsApp text use the same fair figure. The picture works for the current game, not only Matsh and Padel.
+- **Home All-games table.** Score per match: each game is put on the same scale (an average match = 1.00), then the same 5-match start is added.
+- **Club draw default (⚖️ Fair edge).** Clubs follow the players' club history this season (owedStars = league average club stars minus each side's average club stars). If the sides differ by under ¼★, the clubs are plain random. Otherwise the side owed stars gets the stronger club, with a gap of ½★ (owed ¼–¾), 1★ (¾–1¼) or 1½★ (more), from different leagues when possible. The weaker side still earns more per win through the rating-gap factor.
+- Reason: before this, random picks were within ½★ about half the time, because most clubs in the pool are 4★.
+- Undo: set FAIRK to 0 for raw per match, and remove the cdf==='any' block in pickClubs.
+
 ## Backups
 - `backup-v2.0`: before seasons fairness work and softer points
 - `backup-v2.1`: before 2.2 (Fair scoring, night winner, All-games scale)
